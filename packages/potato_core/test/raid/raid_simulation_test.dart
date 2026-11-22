@@ -27,6 +27,32 @@ void main() {
     (open['enemies'] as Map)['packs'] = 0;
     (open['gathering'] as Map)['count'] = 0;
     zones.add(open);
+    // The open map with one ranged elite that charges (2026-11-22).
+    ((files['enemies']! as Map<String, dynamic>)['enemies'] as List<Object?>)
+        .add({
+          'id': 'elite',
+          'temper': 'aggressive',
+          'attack': 'ranged',
+          'max_hp': 50,
+          'radius': 0.27,
+          'damage': 1,
+          'attack_interval': 100,
+          'range': 3,
+          'bullet_speed': 5,
+          'charge': {
+            'every_seconds': 6,
+            'telegraph_seconds': 0.5,
+            'speed': 6,
+            'distance': 4,
+            'damage': 9,
+          },
+        });
+    final eliteZone = jsonDecode(jsonEncode(open)) as Map<String, dynamic>;
+    eliteZone['id'] = 'elite_open';
+    (eliteZone['enemies'] as Map)['elites'] = [
+      {'enemy': 'elite', 'count': 1},
+    ];
+    zones.add(eliteZone);
     // The same open map as a danger zone with two exits, both open.
     final danger = jsonDecode(jsonEncode(open)) as Map<String, dynamic>;
     danger['id'] = 'danger_open';
@@ -1399,6 +1425,29 @@ void main() {
       steps(restored, 750);
       expect(jsonEncode(restored.toJson()), jsonEncode(straight.toJson()));
     });
+  });
+
+  test('an elite stands apart, shows its charge, then runs into the player '
+      '(2026-11-22)', () {
+    final run = RaidSimulation.start(
+      catalog: catalog,
+      zone: 'elite_open',
+      seed: 1,
+      food: 100,
+    );
+    run.player.weapon = 'blank';
+    final elite = run.enemies.singleWhere((e) => e.kind == 'elite');
+    expect(elite.chargeCooldown, 3, reason: 'half its wait at first');
+    elite.chargeCooldown = 0;
+    run.player.position = elite.position + const Vec2(2, 0);
+    run.step();
+    expect(elite.isTelegraphing, isTrue);
+    expect(elite.chargeDirection.x, greaterThan(0.9));
+    final hp = run.player.hp;
+    runFor(run, 1.5);
+    expect(elite.isCharging || elite.isTelegraphing, isFalse);
+    expect(run.player.hp, lessThan(hp));
+    expect(elite.chargeCooldown, greaterThan(0));
   });
 
   group('the boss', () {

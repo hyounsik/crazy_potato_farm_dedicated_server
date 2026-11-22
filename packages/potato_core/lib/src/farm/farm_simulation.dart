@@ -317,9 +317,14 @@ final class FarmSimulation {
   /// region's up to [progress], whichever region it is (2026-11-09, 사용자:
   /// 5 to the best cleared; before, from its own score). Null for a safe or
   /// unknown zone.
+  ///
+  /// Until its own boss has fallen once, only its own score (2026-11-22,
+  /// 사용자: so the danger zone that opens the next region is cleared at
+  /// its own strength).
   ({int min, int max})? dangerScores(String zone) {
     final data = catalog.zones[zone];
     if (data == null || data.danger == null) return null;
+    if (!dangerCleared(zone)) return (min: data.score, max: data.score);
     final lowest = catalog.zones.values
         .where((z) => z.clearOpens != null)
         .fold(data.score, (low, z) => math.min(low, z.score));
@@ -427,12 +432,26 @@ final class FarmSimulation {
   /// Whether runs may go to zone [zone]: the story opened it, or a cleared
   /// region opens it (2026-11-08, 사용자), and it is not a story map
   /// already played through ([zoneDone]).
-  bool zoneOpen(String zone) =>
+  bool zoneOpen(String zone) => zoneShown(zone) && zoneWaitsFor(zone) == null;
+
+  /// Whether [zone] is opened by the story or clearing, even if it still
+  /// waits for a danger zone ([zoneWaitsFor]): it shows on the map, shut.
+  bool zoneShown(String zone) =>
       !zoneDone(zone) &&
       (isUnlocked(StoryUnlock.zone(zone)) ||
           clearedZones.any(
             (id) => catalog.zones[id]!.clearOpens!.contains(zone),
           ));
+
+  /// The danger zone [zone] still waits to see cleared
+  /// ([ZoneData.needsCleared], 2026-11-22, 사용자), or null.
+  String? zoneWaitsFor(String zone) {
+    final needs = catalog.zones[zone]?.needsCleared;
+    return needs == null || dangerCleared(needs) ? null : needs;
+  }
+
+  /// Whether danger zone [zone]'s boss has fallen on this farm.
+  bool dangerCleared(String zone) => (totals.bossKills[zone] ?? 0) > 0;
 
   /// Whether [zone] is a story map played once ([ZoneData.once]) that a run
   /// of this farm already got out of (2026-11-14, 사용자): it stays shut.

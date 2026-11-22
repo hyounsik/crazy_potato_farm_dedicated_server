@@ -296,7 +296,36 @@ void main() {
     });
     final farm = FarmSimulation.newFarm(raised, seed: 1);
     final lowest = raised.zones['sample_zone']!.score;
+    // Its own score only until its boss falls (2026-11-22, 사용자).
+    expect(farm.dangerScores('sample_danger'), (min: 55, max: 55));
+    farm.apply(
+      const FarmCommand.returnHome(food: 0, bossKilledIn: 'sample_danger'),
+    );
     expect(farm.dangerScores('sample_danger'), (min: lowest, max: 55));
+  });
+
+  test('a safe zone may wait for a danger zone to be cleared '
+      '(2026-11-22)', () {
+    final waiting = sampleCatalogWith((files) {
+      final zones = (files['zones']! as Map<String, dynamic>)['zones']!;
+      for (final zone in zones as List<Object?>) {
+        final z = zone! as Map<String, dynamic>;
+        if (z['id'] == 'sample_zone') z['needs_cleared'] = 'sample_danger';
+      }
+    });
+    final farm = FarmSimulation.newFarm(waiting, seed: 1)..food = 100;
+    expect(farm.zoneShown('sample_zone'), isTrue);
+    expect(farm.zoneWaitsFor('sample_zone'), 'sample_danger');
+    expect(farm.zoneOpen('sample_zone'), isFalse);
+    expect(
+      farm.apply(const FarmCommand.depart(zone: 'sample_zone', food: 0)),
+      FarmRejection.locked,
+    );
+    farm.apply(
+      const FarmCommand.returnHome(food: 0, bossKilledIn: 'sample_danger'),
+    );
+    expect(farm.zoneWaitsFor('sample_zone'), isNull);
+    expect(farm.zoneOpen('sample_zone'), isTrue);
   });
 
   test('seed chances are shares of the seeds, adding up to 1 '
@@ -325,6 +354,10 @@ void main() {
         lost: false,
         bossKilled: true,
       ).homecoming(open),
+    );
+    expect(cleared.dangerScores('sample_danger'), (min: 3, max: 3));
+    cleared.apply(
+      const FarmCommand.returnHome(food: 0, bossKilledIn: 'sample_danger'),
     );
     expect(cleared.dangerScores('sample_danger'), (min: 3, max: 9));
     expect(

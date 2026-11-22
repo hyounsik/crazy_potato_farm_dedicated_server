@@ -2275,6 +2275,10 @@ final class RaidSimulation {
       ..sinceHit += dt;
     // A story script walks it: nothing of its own meanwhile.
     if (_scriptHeld.contains(enemy.id)) return;
+    if (spec.charge case final charge?) {
+      enemy.chargeCooldown -= dt;
+      if (_eliteCharging(enemy, charge, dt)) return;
+    }
     if (enemy.target == null && spec.temper == EnemyTemper.aggressive) {
       enemy.target = _nearestInSight(enemy, aggressiveSight)?.id;
     }
@@ -2292,6 +2296,18 @@ final class RaidSimulation {
       if (lost) {
         enemy.target = null;
       } else {
+        if (spec.charge case final charge?
+            when enemy.chargeCooldown <= 0 &&
+                target.position.distanceTo(enemy.position) <= charge.distance) {
+          final toward = target.position - enemy.position;
+          enemy
+            ..chargeDirection = toward.isZero
+                ? const Vec2(1, 0)
+                : toward.normalized()
+            ..telegraphLeft = charge.telegraphSeconds
+            ..chargeCooldown = charge.everySeconds;
+          return;
+        }
         _engage(enemy, spec, target, dt);
         return;
       }
@@ -2437,6 +2453,45 @@ final class RaidSimulation {
     if (enemy.position != before) {
       enemy.heading = (enemy.position - before).normalized();
     }
+  }
+
+  /// An elite's charge under way, its warning first (2026-11-22, 사용자):
+  /// whether it took the frame. Obstacles stop it; there is no boss area.
+  bool _eliteCharging(RaidEnemy enemy, EnemyChargeData charge, double dt) {
+    if (enemy.isTelegraphing) {
+      enemy.telegraphLeft -= dt;
+      if (!enemy.isTelegraphing) {
+        enemy
+          ..chargeLeft = charge.distance
+          ..chargeHits.clear();
+      }
+      return true;
+    }
+    if (!enemy.isCharging) return false;
+    final want = math.min(charge.speed * dt, enemy.chargeLeft);
+    final next = map.move(
+      enemy.position,
+      enemy.chargeDirection * want,
+      enemy.radius,
+    );
+    if (next.distanceTo(enemy.position) < want * 0.5) {
+      enemy.chargeLeft = 0;
+    } else {
+      enemy
+        ..position = next
+        ..chargeLeft -= want;
+    }
+    for (final body in _wildTargets) {
+      if (enemy.chargeHits.contains(body.id)) continue;
+      if (body.position.distanceTo(enemy.position) >
+          body.radius + enemy.radius) {
+        continue;
+      }
+      enemy.chargeHits.add(body.id);
+      _hurt(body, charge.damage * _enemyDamage, enemy);
+    }
+    enemy.heading = enemy.chargeDirection;
+    return true;
   }
 
   /// Shots all around [enemy] at once.
@@ -3465,6 +3520,19 @@ final class RaidSimulation {
       });
       add(kind.enemy, at);
       loners++;
+    }
+    // Elites keep their distance from one another and from the rest
+    // (2026-11-22, 사용자), their first charge a while off.
+    for (final elite in drawn ? const <ZoneEliteData>[] : spec.elites) {
+      final charge = catalog.enemies[elite.enemy]!.charge;
+      final goal = (elite.count * scale).round();
+      for (var n = 0, tries = 0; n < goal && tries < 2000; tries++) {
+        final at = _randomTile(map, random);
+        if (!free(at, 4)) continue;
+        add(elite.enemy, at);
+        placed.last.chargeCooldown = (charge?.everySeconds ?? 0) / 2;
+        n++;
+      }
     }
     // The boss stands at the tile of its area nearest the area's middle.
     final boss = zone.boss;

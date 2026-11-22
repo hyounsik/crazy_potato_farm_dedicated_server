@@ -398,10 +398,33 @@ abstract class EnemyData with _$EnemyData {
 
     /// Set for a boss: it guards the boss area and has extra attacks.
     BossData? boss,
+
+    /// Set for an elite (2026-11-22, 사용자: a smaller giant horsefly in
+    /// the mushroom forest, tried there first): an ordinary enemy that
+    /// also charges like its boss.
+    EnemyChargeData? charge,
   }) = _EnemyData;
 
   factory EnemyData.fromJson(Map<String, dynamic> json) =>
       _$EnemyDataFromJson(json);
+}
+
+/// An elite's charge (2026-11-22, 사용자): shown on the floor for
+/// [telegraphSeconds], then straight at [speed] for up to [distance],
+/// hurting each body it runs into once, like a boss's. It starts one every
+/// [everySeconds] at a target no farther than [distance].
+@freezed
+abstract class EnemyChargeData with _$EnemyChargeData {
+  const factory EnemyChargeData({
+    required double everySeconds,
+    required double telegraphSeconds,
+    required double speed,
+    required double distance,
+    required double damage,
+  }) = _EnemyChargeData;
+
+  factory EnemyChargeData.fromJson(Map<String, dynamic> json) =>
+      _$EnemyChargeDataFromJson(json);
 }
 
 /// A boss's extra attacks. A charge is shown on the floor for
@@ -597,6 +620,12 @@ abstract class ZoneData with _$ZoneData {
     /// that are never cleared (danger and test zones).
     List<String>? clearOpens,
 
+    /// For a safe zone: a danger zone whose boss must also have fallen
+    /// before it opens (2026-11-22, 사용자: from the mushroom forest on,
+    /// the region before's danger zone, so the regions get harder). The
+    /// story or clearing still opens it; until then it shows but is shut.
+    String? needsCleared,
+
     /// A story map played once (2026-11-14, 사용자): an event opens it, and
     /// once a run gets out of it the zone closes for good. Leaving early or
     /// falling keeps it open to try again.
@@ -640,10 +669,23 @@ abstract class ZoneEnemiesData with _$ZoneEnemiesData {
     /// in harder zones.
     @Default(1.0) double hpMultiplier,
     @Default(1.0) double damageMultiplier,
+
+    /// Elites placed apart from the rest, each kind [ZoneEliteData.count]
+    /// times (2026-11-22, 사용자).
+    @Default(<ZoneEliteData>[]) List<ZoneEliteData> elites,
   }) = _ZoneEnemiesData;
 
   factory ZoneEnemiesData.fromJson(Map<String, dynamic> json) =>
       _$ZoneEnemiesDataFromJson(json);
+}
+
+@freezed
+abstract class ZoneEliteData with _$ZoneEliteData {
+  const factory ZoneEliteData({required String enemy, required int count}) =
+      _ZoneEliteData;
+
+  factory ZoneEliteData.fromJson(Map<String, dynamic> json) =>
+      _$ZoneEliteDataFromJson(json);
 }
 
 @freezed

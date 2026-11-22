@@ -4109,7 +4109,10 @@ mixin _$EnemyData {
  double get reach;/// Ranged: shooting distance.
  double get range; double get bulletSpeed;/// Flies or floats over the ground, so mud and ice do nothing to it.
  bool get flies;/// Set for a boss: it guards the boss area and has extra attacks.
- BossData? get boss;
+ BossData? get boss;/// Set for an elite (2026-11-22, 사용자: a smaller giant horsefly in
+/// the mushroom forest, tried there first): an ordinary enemy that
+/// also charges like its boss.
+ EnemyChargeData? get charge;
 /// Create a copy of EnemyData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4123,20 +4126,20 @@ $EnemyDataCopyWith<EnemyData> get copyWith => _$EnemyDataCopyWithImpl<EnemyData>
 @override
 bool operator ==(Object other) {
   final _this = this as EnemyData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnemyData&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.temper, _this.temper) || other.temper == _this.temper)&&(identical(other.attack, _this.attack) || other.attack == _this.attack)&&(identical(other.maxHp, _this.maxHp) || other.maxHp == _this.maxHp)&&(identical(other.radius, _this.radius) || other.radius == _this.radius)&&(identical(other.damage, _this.damage) || other.damage == _this.damage)&&(identical(other.attackInterval, _this.attackInterval) || other.attackInterval == _this.attackInterval)&&(identical(other.reach, _this.reach) || other.reach == _this.reach)&&(identical(other.range, _this.range) || other.range == _this.range)&&(identical(other.bulletSpeed, _this.bulletSpeed) || other.bulletSpeed == _this.bulletSpeed)&&(identical(other.flies, _this.flies) || other.flies == _this.flies)&&(identical(other.boss, _this.boss) || other.boss == _this.boss));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnemyData&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.temper, _this.temper) || other.temper == _this.temper)&&(identical(other.attack, _this.attack) || other.attack == _this.attack)&&(identical(other.maxHp, _this.maxHp) || other.maxHp == _this.maxHp)&&(identical(other.radius, _this.radius) || other.radius == _this.radius)&&(identical(other.damage, _this.damage) || other.damage == _this.damage)&&(identical(other.attackInterval, _this.attackInterval) || other.attackInterval == _this.attackInterval)&&(identical(other.reach, _this.reach) || other.reach == _this.reach)&&(identical(other.range, _this.range) || other.range == _this.range)&&(identical(other.bulletSpeed, _this.bulletSpeed) || other.bulletSpeed == _this.bulletSpeed)&&(identical(other.flies, _this.flies) || other.flies == _this.flies)&&(identical(other.boss, _this.boss) || other.boss == _this.boss)&&(identical(other.charge, _this.charge) || other.charge == _this.charge));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EnemyData;
-  return Object.hash(runtimeType,_this.id,_this.temper,_this.attack,_this.maxHp,_this.radius,_this.damage,_this.attackInterval,_this.reach,_this.range,_this.bulletSpeed,_this.flies,_this.boss);
+  return Object.hash(runtimeType,_this.id,_this.temper,_this.attack,_this.maxHp,_this.radius,_this.damage,_this.attackInterval,_this.reach,_this.range,_this.bulletSpeed,_this.flies,_this.boss,_this.charge);
 }
 
 @override
 String toString() {
   final _this = this as EnemyData;
-  return 'EnemyData(id: ${_this.id}, temper: ${_this.temper}, attack: ${_this.attack}, maxHp: ${_this.maxHp}, radius: ${_this.radius}, damage: ${_this.damage}, attackInterval: ${_this.attackInterval}, reach: ${_this.reach}, range: ${_this.range}, bulletSpeed: ${_this.bulletSpeed}, flies: ${_this.flies}, boss: ${_this.boss})';
+  return 'EnemyData(id: ${_this.id}, temper: ${_this.temper}, attack: ${_this.attack}, maxHp: ${_this.maxHp}, radius: ${_this.radius}, damage: ${_this.damage}, attackInterval: ${_this.attackInterval}, reach: ${_this.reach}, range: ${_this.range}, bulletSpeed: ${_this.bulletSpeed}, flies: ${_this.flies}, boss: ${_this.boss}, charge: ${_this.charge})';
 }
 
 
@@ -4147,11 +4150,11 @@ abstract mixin class $EnemyDataCopyWith<$Res>  {
   factory $EnemyDataCopyWith(EnemyData value, $Res Function(EnemyData) _then) = _$EnemyDataCopyWithImpl;
 @useResult
 $Res call({
- String id, EnemyTemper temper, EnemyAttack attack, double maxHp, double radius, double damage, double attackInterval, double reach, double range, double bulletSpeed, bool flies, BossData? boss
+ String id, EnemyTemper temper, EnemyAttack attack, double maxHp, double radius, double damage, double attackInterval, double reach, double range, double bulletSpeed, bool flies, BossData? boss, EnemyChargeData? charge
 });
 
 
-$BossDataCopyWith<$Res>? get boss;
+$BossDataCopyWith<$Res>? get boss;$EnemyChargeDataCopyWith<$Res>? get charge;
 
 }
 /// @nodoc
@@ -4164,7 +4167,7 @@ class _$EnemyDataCopyWithImpl<$Res>
 
 /// Create a copy of EnemyData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? temper = null,Object? attack = null,Object? maxHp = null,Object? radius = null,Object? damage = null,Object? attackInterval = null,Object? reach = null,Object? range = null,Object? bulletSpeed = null,Object? flies = null,Object? boss = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? temper = null,Object? attack = null,Object? maxHp = null,Object? radius = null,Object? damage = null,Object? attackInterval = null,Object? reach = null,Object? range = null,Object? bulletSpeed = null,Object? flies = null,Object? boss = freezed,Object? charge = freezed,}) {
   return _then(EnemyData(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,temper: null == temper ? _self.temper : temper // ignore: cast_nullable_to_non_nullable
@@ -4178,7 +4181,8 @@ as double,range: null == range ? _self.range : range // ignore: cast_nullable_to
 as double,bulletSpeed: null == bulletSpeed ? _self.bulletSpeed : bulletSpeed // ignore: cast_nullable_to_non_nullable
 as double,flies: null == flies ? _self.flies : flies // ignore: cast_nullable_to_non_nullable
 as bool,boss: freezed == boss ? _self.boss : boss // ignore: cast_nullable_to_non_nullable
-as BossData?,
+as BossData?,charge: freezed == charge ? _self.charge : charge // ignore: cast_nullable_to_non_nullable
+as EnemyChargeData?,
   ));
 }
 /// Create a copy of EnemyData
@@ -4192,6 +4196,18 @@ $BossDataCopyWith<$Res>? get boss {
 
   return $BossDataCopyWith<$Res>(_self.boss!, (value) {
     return _then(_self.copyWith(boss: value));
+  });
+}/// Create a copy of EnemyData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EnemyChargeDataCopyWith<$Res>? get charge {
+    if (_self.charge == null) {
+    return null;
+  }
+
+  return $EnemyChargeDataCopyWith<$Res>(_self.charge!, (value) {
+    return _then(_self.copyWith(charge: value));
   });
 }
 }
@@ -4275,10 +4291,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  EnemyTemper temper,  EnemyAttack attack,  double maxHp,  double radius,  double damage,  double attackInterval,  double reach,  double range,  double bulletSpeed,  bool flies,  BossData? boss)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  EnemyTemper temper,  EnemyAttack attack,  double maxHp,  double radius,  double damage,  double attackInterval,  double reach,  double range,  double bulletSpeed,  bool flies,  BossData? boss,  EnemyChargeData? charge)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EnemyData() when $default != null:
-return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_that.damage,_that.attackInterval,_that.reach,_that.range,_that.bulletSpeed,_that.flies,_that.boss);case _:
+return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_that.damage,_that.attackInterval,_that.reach,_that.range,_that.bulletSpeed,_that.flies,_that.boss,_that.charge);case _:
   return orElse();
 
 }
@@ -4296,10 +4312,10 @@ return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  EnemyTemper temper,  EnemyAttack attack,  double maxHp,  double radius,  double damage,  double attackInterval,  double reach,  double range,  double bulletSpeed,  bool flies,  BossData? boss)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  EnemyTemper temper,  EnemyAttack attack,  double maxHp,  double radius,  double damage,  double attackInterval,  double reach,  double range,  double bulletSpeed,  bool flies,  BossData? boss,  EnemyChargeData? charge)  $default,) {final _that = this;
 switch (_that) {
 case _EnemyData():
-return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_that.damage,_that.attackInterval,_that.reach,_that.range,_that.bulletSpeed,_that.flies,_that.boss);case _:
+return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_that.damage,_that.attackInterval,_that.reach,_that.range,_that.bulletSpeed,_that.flies,_that.boss,_that.charge);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -4316,10 +4332,10 @@ return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  EnemyTemper temper,  EnemyAttack attack,  double maxHp,  double radius,  double damage,  double attackInterval,  double reach,  double range,  double bulletSpeed,  bool flies,  BossData? boss)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  EnemyTemper temper,  EnemyAttack attack,  double maxHp,  double radius,  double damage,  double attackInterval,  double reach,  double range,  double bulletSpeed,  bool flies,  BossData? boss,  EnemyChargeData? charge)?  $default,) {final _that = this;
 switch (_that) {
 case _EnemyData() when $default != null:
-return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_that.damage,_that.attackInterval,_that.reach,_that.range,_that.bulletSpeed,_that.flies,_that.boss);case _:
+return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_that.damage,_that.attackInterval,_that.reach,_that.range,_that.bulletSpeed,_that.flies,_that.boss,_that.charge);case _:
   return null;
 
 }
@@ -4331,7 +4347,7 @@ return $default(_that.id,_that.temper,_that.attack,_that.maxHp,_that.radius,_tha
 @JsonSerializable()
 
 class _EnemyData implements EnemyData {
-  const _EnemyData({required this.id, required this.temper, required this.attack, required this.maxHp, required this.radius, required this.damage, required this.attackInterval, this.reach = 0.0, this.range = 0.0, this.bulletSpeed = 0.0, this.flies = false, this.boss});
+  const _EnemyData({required this.id, required this.temper, required this.attack, required this.maxHp, required this.radius, required this.damage, required this.attackInterval, this.reach = 0.0, this.range = 0.0, this.bulletSpeed = 0.0, this.flies = false, this.boss, this.charge});
   factory _EnemyData.fromJson(Map<String, dynamic> json) => _$EnemyDataFromJson(json);
 
 @override final  String id;
@@ -4350,6 +4366,10 @@ class _EnemyData implements EnemyData {
 @override@JsonKey() final  bool flies;
 /// Set for a boss: it guards the boss area and has extra attacks.
 @override final  BossData? boss;
+/// Set for an elite (2026-11-22, 사용자: a smaller giant horsefly in
+/// the mushroom forest, tried there first): an ordinary enemy that
+/// also charges like its boss.
+@override final  EnemyChargeData? charge;
 
 /// Create a copy of EnemyData
 /// with the given fields replaced by the non-null parameter values.
@@ -4364,18 +4384,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EnemyData&&(identical(other.id, id) || other.id == id)&&(identical(other.temper, temper) || other.temper == temper)&&(identical(other.attack, attack) || other.attack == attack)&&(identical(other.maxHp, maxHp) || other.maxHp == maxHp)&&(identical(other.radius, radius) || other.radius == radius)&&(identical(other.damage, damage) || other.damage == damage)&&(identical(other.attackInterval, attackInterval) || other.attackInterval == attackInterval)&&(identical(other.reach, reach) || other.reach == reach)&&(identical(other.range, range) || other.range == range)&&(identical(other.bulletSpeed, bulletSpeed) || other.bulletSpeed == bulletSpeed)&&(identical(other.flies, flies) || other.flies == flies)&&(identical(other.boss, boss) || other.boss == boss));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EnemyData&&(identical(other.id, id) || other.id == id)&&(identical(other.temper, temper) || other.temper == temper)&&(identical(other.attack, attack) || other.attack == attack)&&(identical(other.maxHp, maxHp) || other.maxHp == maxHp)&&(identical(other.radius, radius) || other.radius == radius)&&(identical(other.damage, damage) || other.damage == damage)&&(identical(other.attackInterval, attackInterval) || other.attackInterval == attackInterval)&&(identical(other.reach, reach) || other.reach == reach)&&(identical(other.range, range) || other.range == range)&&(identical(other.bulletSpeed, bulletSpeed) || other.bulletSpeed == bulletSpeed)&&(identical(other.flies, flies) || other.flies == flies)&&(identical(other.boss, boss) || other.boss == boss)&&(identical(other.charge, charge) || other.charge == charge));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,temper,attack,maxHp,radius,damage,attackInterval,reach,range,bulletSpeed,flies,boss);
+    return Object.hash(runtimeType,id,temper,attack,maxHp,radius,damage,attackInterval,reach,range,bulletSpeed,flies,boss,charge);
 }
 
 @override
 String toString() {
-    return 'EnemyData(id: $id, temper: $temper, attack: $attack, maxHp: $maxHp, radius: $radius, damage: $damage, attackInterval: $attackInterval, reach: $reach, range: $range, bulletSpeed: $bulletSpeed, flies: $flies, boss: $boss)';
+    return 'EnemyData(id: $id, temper: $temper, attack: $attack, maxHp: $maxHp, radius: $radius, damage: $damage, attackInterval: $attackInterval, reach: $reach, range: $range, bulletSpeed: $bulletSpeed, flies: $flies, boss: $boss, charge: $charge)';
 }
 
 
@@ -4386,11 +4406,11 @@ abstract mixin class _$EnemyDataCopyWith<$Res> implements $EnemyDataCopyWith<$Re
   factory _$EnemyDataCopyWith(_EnemyData value, $Res Function(_EnemyData) _then) = __$EnemyDataCopyWithImpl;
 @override @useResult
 $Res call({
- String id, EnemyTemper temper, EnemyAttack attack, double maxHp, double radius, double damage, double attackInterval, double reach, double range, double bulletSpeed, bool flies, BossData? boss
+ String id, EnemyTemper temper, EnemyAttack attack, double maxHp, double radius, double damage, double attackInterval, double reach, double range, double bulletSpeed, bool flies, BossData? boss, EnemyChargeData? charge
 });
 
 
-@override $BossDataCopyWith<$Res>? get boss;
+@override $BossDataCopyWith<$Res>? get boss;@override $EnemyChargeDataCopyWith<$Res>? get charge;
 
 }
 /// @nodoc
@@ -4403,7 +4423,7 @@ class __$EnemyDataCopyWithImpl<$Res>
 
 /// Create a copy of EnemyData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? temper = null,Object? attack = null,Object? maxHp = null,Object? radius = null,Object? damage = null,Object? attackInterval = null,Object? reach = null,Object? range = null,Object? bulletSpeed = null,Object? flies = null,Object? boss = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? temper = null,Object? attack = null,Object? maxHp = null,Object? radius = null,Object? damage = null,Object? attackInterval = null,Object? reach = null,Object? range = null,Object? bulletSpeed = null,Object? flies = null,Object? boss = freezed,Object? charge = freezed,}) {
   return _then(_EnemyData(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,temper: null == temper ? _self.temper : temper // ignore: cast_nullable_to_non_nullable
@@ -4417,7 +4437,8 @@ as double,range: null == range ? _self.range : range // ignore: cast_nullable_to
 as double,bulletSpeed: null == bulletSpeed ? _self.bulletSpeed : bulletSpeed // ignore: cast_nullable_to_non_nullable
 as double,flies: null == flies ? _self.flies : flies // ignore: cast_nullable_to_non_nullable
 as bool,boss: freezed == boss ? _self.boss : boss // ignore: cast_nullable_to_non_nullable
-as BossData?,
+as BossData?,charge: freezed == charge ? _self.charge : charge // ignore: cast_nullable_to_non_nullable
+as EnemyChargeData?,
   ));
 }
 
@@ -4433,7 +4454,301 @@ $BossDataCopyWith<$Res>? get boss {
   return $BossDataCopyWith<$Res>(_self.boss!, (value) {
     return _then(_self.copyWith(boss: value));
   });
+}/// Create a copy of EnemyData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EnemyChargeDataCopyWith<$Res>? get charge {
+    if (_self.charge == null) {
+    return null;
+  }
+
+  return $EnemyChargeDataCopyWith<$Res>(_self.charge!, (value) {
+    return _then(_self.copyWith(charge: value));
+  });
 }
+}
+
+
+/// @nodoc
+mixin _$EnemyChargeData {
+
+ double get everySeconds; double get telegraphSeconds; double get speed; double get distance; double get damage;
+/// Create a copy of EnemyChargeData
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EnemyChargeDataCopyWith<EnemyChargeData> get copyWith => _$EnemyChargeDataCopyWithImpl<EnemyChargeData>(this as EnemyChargeData, _$identity);
+
+  /// Serializes this EnemyChargeData to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as EnemyChargeData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnemyChargeData&&(identical(other.everySeconds, _this.everySeconds) || other.everySeconds == _this.everySeconds)&&(identical(other.telegraphSeconds, _this.telegraphSeconds) || other.telegraphSeconds == _this.telegraphSeconds)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.distance, _this.distance) || other.distance == _this.distance)&&(identical(other.damage, _this.damage) || other.damage == _this.damage));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as EnemyChargeData;
+  return Object.hash(runtimeType,_this.everySeconds,_this.telegraphSeconds,_this.speed,_this.distance,_this.damage);
+}
+
+@override
+String toString() {
+  final _this = this as EnemyChargeData;
+  return 'EnemyChargeData(everySeconds: ${_this.everySeconds}, telegraphSeconds: ${_this.telegraphSeconds}, speed: ${_this.speed}, distance: ${_this.distance}, damage: ${_this.damage})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EnemyChargeDataCopyWith<$Res>  {
+  factory $EnemyChargeDataCopyWith(EnemyChargeData value, $Res Function(EnemyChargeData) _then) = _$EnemyChargeDataCopyWithImpl;
+@useResult
+$Res call({
+ double everySeconds, double telegraphSeconds, double speed, double distance, double damage
+});
+
+
+
+
+}
+/// @nodoc
+class _$EnemyChargeDataCopyWithImpl<$Res>
+    implements $EnemyChargeDataCopyWith<$Res> {
+  _$EnemyChargeDataCopyWithImpl(this._self, this._then);
+
+  final EnemyChargeData _self;
+  final $Res Function(EnemyChargeData) _then;
+
+/// Create a copy of EnemyChargeData
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? everySeconds = null,Object? telegraphSeconds = null,Object? speed = null,Object? distance = null,Object? damage = null,}) {
+  return _then(EnemyChargeData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,telegraphSeconds: null == telegraphSeconds ? _self.telegraphSeconds : telegraphSeconds // ignore: cast_nullable_to_non_nullable
+as double,speed: null == speed ? _self.speed : speed // ignore: cast_nullable_to_non_nullable
+as double,distance: null == distance ? _self.distance : distance // ignore: cast_nullable_to_non_nullable
+as double,damage: null == damage ? _self.damage : damage // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [EnemyChargeData].
+extension EnemyChargeDataPatterns on EnemyChargeData {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EnemyChargeData value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EnemyChargeData() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EnemyChargeData value)  $default,){
+final _that = this;
+switch (_that) {
+case _EnemyChargeData():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EnemyChargeData value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EnemyChargeData() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double everySeconds,  double telegraphSeconds,  double speed,  double distance,  double damage)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EnemyChargeData() when $default != null:
+return $default(_that.everySeconds,_that.telegraphSeconds,_that.speed,_that.distance,_that.damage);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double everySeconds,  double telegraphSeconds,  double speed,  double distance,  double damage)  $default,) {final _that = this;
+switch (_that) {
+case _EnemyChargeData():
+return $default(_that.everySeconds,_that.telegraphSeconds,_that.speed,_that.distance,_that.damage);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double everySeconds,  double telegraphSeconds,  double speed,  double distance,  double damage)?  $default,) {final _that = this;
+switch (_that) {
+case _EnemyChargeData() when $default != null:
+return $default(_that.everySeconds,_that.telegraphSeconds,_that.speed,_that.distance,_that.damage);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _EnemyChargeData implements EnemyChargeData {
+  const _EnemyChargeData({required this.everySeconds, required this.telegraphSeconds, required this.speed, required this.distance, required this.damage});
+  factory _EnemyChargeData.fromJson(Map<String, dynamic> json) => _$EnemyChargeDataFromJson(json);
+
+@override final  double everySeconds;
+@override final  double telegraphSeconds;
+@override final  double speed;
+@override final  double distance;
+@override final  double damage;
+
+/// Create a copy of EnemyChargeData
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EnemyChargeDataCopyWith<_EnemyChargeData> get copyWith => __$EnemyChargeDataCopyWithImpl<_EnemyChargeData>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$EnemyChargeDataToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EnemyChargeData&&(identical(other.everySeconds, everySeconds) || other.everySeconds == everySeconds)&&(identical(other.telegraphSeconds, telegraphSeconds) || other.telegraphSeconds == telegraphSeconds)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.distance, distance) || other.distance == distance)&&(identical(other.damage, damage) || other.damage == damage));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,everySeconds,telegraphSeconds,speed,distance,damage);
+}
+
+@override
+String toString() {
+    return 'EnemyChargeData(everySeconds: $everySeconds, telegraphSeconds: $telegraphSeconds, speed: $speed, distance: $distance, damage: $damage)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EnemyChargeDataCopyWith<$Res> implements $EnemyChargeDataCopyWith<$Res> {
+  factory _$EnemyChargeDataCopyWith(_EnemyChargeData value, $Res Function(_EnemyChargeData) _then) = __$EnemyChargeDataCopyWithImpl;
+@override @useResult
+$Res call({
+ double everySeconds, double telegraphSeconds, double speed, double distance, double damage
+});
+
+
+
+
+}
+/// @nodoc
+class __$EnemyChargeDataCopyWithImpl<$Res>
+    implements _$EnemyChargeDataCopyWith<$Res> {
+  __$EnemyChargeDataCopyWithImpl(this._self, this._then);
+
+  final _EnemyChargeData _self;
+  final $Res Function(_EnemyChargeData) _then;
+
+/// Create a copy of EnemyChargeData
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? everySeconds = null,Object? telegraphSeconds = null,Object? speed = null,Object? distance = null,Object? damage = null,}) {
+  return _then(_EnemyChargeData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,telegraphSeconds: null == telegraphSeconds ? _self.telegraphSeconds : telegraphSeconds // ignore: cast_nullable_to_non_nullable
+as double,speed: null == speed ? _self.speed : speed // ignore: cast_nullable_to_non_nullable
+as double,distance: null == distance ? _self.distance : distance // ignore: cast_nullable_to_non_nullable
+as double,damage: null == damage ? _self.damage : damage // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
 }
 
 
@@ -6548,7 +6863,11 @@ mixin _$ZoneData {
 /// `clear:<id>` unlock). Its score then counts toward the farm's
 /// progress, the highest danger difficulty to pick. Null for zones
 /// that are never cleared (danger and test zones).
- List<String>? get clearOpens;/// A story map played once (2026-11-14, 사용자): an event opens it, and
+ List<String>? get clearOpens;/// For a safe zone: a danger zone whose boss must also have fallen
+/// before it opens (2026-11-22, 사용자: from the mushroom forest on,
+/// the region before's danger zone, so the regions get harder). The
+/// story or clearing still opens it; until then it shows but is shut.
+ String? get needsCleared;/// A story map played once (2026-11-14, 사용자): an event opens it, and
 /// once a run gets out of it the zone closes for good. Leaving early or
 /// falling keeps it open to try again.
  bool get once;/// Said before setting out, to be agreed to first (2026-11-14, 사용자:
@@ -6570,20 +6889,20 @@ $ZoneDataCopyWith<ZoneData> get copyWith => _$ZoneDataCopyWithImpl<ZoneData>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as ZoneData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ZoneData&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.levelMin, _this.levelMin) || other.levelMin == _this.levelMin)&&(identical(other.levelMax, _this.levelMax) || other.levelMax == _this.levelMax)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.map, _this.map) || other.map == _this.map)&&(identical(other.drawnMap, _this.drawnMap) || other.drawnMap == _this.drawnMap)&&(identical(other.enemies, _this.enemies) || other.enemies == _this.enemies)&&(identical(other.gathering, _this.gathering) || other.gathering == _this.gathering)&&(identical(other.drops, _this.drops) || other.drops == _this.drops)&&(identical(other.danger, _this.danger) || other.danger == _this.danger)&&(identical(other.boss, _this.boss) || other.boss == _this.boss)&&const DeepCollectionEquality().equals(other.clearOpens, _this.clearOpens)&&(identical(other.once, _this.once) || other.once == _this.once)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.look, _this.look) || other.look == _this.look));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ZoneData&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.levelMin, _this.levelMin) || other.levelMin == _this.levelMin)&&(identical(other.levelMax, _this.levelMax) || other.levelMax == _this.levelMax)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.map, _this.map) || other.map == _this.map)&&(identical(other.drawnMap, _this.drawnMap) || other.drawnMap == _this.drawnMap)&&(identical(other.enemies, _this.enemies) || other.enemies == _this.enemies)&&(identical(other.gathering, _this.gathering) || other.gathering == _this.gathering)&&(identical(other.drops, _this.drops) || other.drops == _this.drops)&&(identical(other.danger, _this.danger) || other.danger == _this.danger)&&(identical(other.boss, _this.boss) || other.boss == _this.boss)&&const DeepCollectionEquality().equals(other.clearOpens, _this.clearOpens)&&(identical(other.needsCleared, _this.needsCleared) || other.needsCleared == _this.needsCleared)&&(identical(other.once, _this.once) || other.once == _this.once)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.look, _this.look) || other.look == _this.look));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ZoneData;
-  return Object.hash(runtimeType,_this.id,_this.score,_this.levelMin,_this.levelMax,_this.name,_this.map,_this.drawnMap,_this.enemies,_this.gathering,_this.drops,_this.danger,_this.boss,const DeepCollectionEquality().hash(_this.clearOpens),_this.once,_this.notice,_this.look);
+  return Object.hash(runtimeType,_this.id,_this.score,_this.levelMin,_this.levelMax,_this.name,_this.map,_this.drawnMap,_this.enemies,_this.gathering,_this.drops,_this.danger,_this.boss,const DeepCollectionEquality().hash(_this.clearOpens),_this.needsCleared,_this.once,_this.notice,_this.look);
 }
 
 @override
 String toString() {
   final _this = this as ZoneData;
-  return 'ZoneData(id: ${_this.id}, score: ${_this.score}, levelMin: ${_this.levelMin}, levelMax: ${_this.levelMax}, name: ${_this.name}, map: ${_this.map}, drawnMap: ${_this.drawnMap}, enemies: ${_this.enemies}, gathering: ${_this.gathering}, drops: ${_this.drops}, danger: ${_this.danger}, boss: ${_this.boss}, clearOpens: ${_this.clearOpens}, once: ${_this.once}, notice: ${_this.notice}, look: ${_this.look})';
+  return 'ZoneData(id: ${_this.id}, score: ${_this.score}, levelMin: ${_this.levelMin}, levelMax: ${_this.levelMax}, name: ${_this.name}, map: ${_this.map}, drawnMap: ${_this.drawnMap}, enemies: ${_this.enemies}, gathering: ${_this.gathering}, drops: ${_this.drops}, danger: ${_this.danger}, boss: ${_this.boss}, clearOpens: ${_this.clearOpens}, needsCleared: ${_this.needsCleared}, once: ${_this.once}, notice: ${_this.notice}, look: ${_this.look})';
 }
 
 
@@ -6594,7 +6913,7 @@ abstract mixin class $ZoneDataCopyWith<$Res>  {
   factory $ZoneDataCopyWith(ZoneData value, $Res Function(ZoneData) _then) = _$ZoneDataCopyWithImpl;
 @useResult
 $Res call({
- String id, int score, int? levelMin, int? levelMax,@LocalizedTextConverter() LocalizedText? name, MapRecipe? map, String? drawnMap, ZoneEnemiesData enemies, ZoneGatheringData gathering, ZoneDropsData drops, ZoneDangerData? danger, ZoneBossData? boss, List<String>? clearOpens, bool once,@LocalizedTextConverter() LocalizedText? notice, String look
+ String id, int score, int? levelMin, int? levelMax,@LocalizedTextConverter() LocalizedText? name, MapRecipe? map, String? drawnMap, ZoneEnemiesData enemies, ZoneGatheringData gathering, ZoneDropsData drops, ZoneDangerData? danger, ZoneBossData? boss, List<String>? clearOpens, String? needsCleared, bool once,@LocalizedTextConverter() LocalizedText? notice, String look
 });
 
 
@@ -6611,7 +6930,7 @@ class _$ZoneDataCopyWithImpl<$Res>
 
 /// Create a copy of ZoneData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? score = null,Object? levelMin = freezed,Object? levelMax = freezed,Object? name = freezed,Object? map = freezed,Object? drawnMap = freezed,Object? enemies = null,Object? gathering = null,Object? drops = null,Object? danger = freezed,Object? boss = freezed,Object? clearOpens = freezed,Object? once = null,Object? notice = freezed,Object? look = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? score = null,Object? levelMin = freezed,Object? levelMax = freezed,Object? name = freezed,Object? map = freezed,Object? drawnMap = freezed,Object? enemies = null,Object? gathering = null,Object? drops = null,Object? danger = freezed,Object? boss = freezed,Object? clearOpens = freezed,Object? needsCleared = freezed,Object? once = null,Object? notice = freezed,Object? look = null,}) {
   return _then(ZoneData(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
@@ -6626,7 +6945,8 @@ as ZoneGatheringData,drops: null == drops ? _self.drops : drops // ignore: cast_
 as ZoneDropsData,danger: freezed == danger ? _self.danger : danger // ignore: cast_nullable_to_non_nullable
 as ZoneDangerData?,boss: freezed == boss ? _self.boss : boss // ignore: cast_nullable_to_non_nullable
 as ZoneBossData?,clearOpens: freezed == clearOpens ? _self.clearOpens : clearOpens // ignore: cast_nullable_to_non_nullable
-as List<String>?,once: null == once ? _self.once : once // ignore: cast_nullable_to_non_nullable
+as List<String>?,needsCleared: freezed == needsCleared ? _self.needsCleared : needsCleared // ignore: cast_nullable_to_non_nullable
+as String?,once: null == once ? _self.once : once // ignore: cast_nullable_to_non_nullable
 as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as LocalizedText?,look: null == look ? _self.look : look // ignore: cast_nullable_to_non_nullable
 as String,
@@ -6777,10 +7097,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int score,  int? levelMin,  int? levelMax, @LocalizedTextConverter()  LocalizedText? name,  MapRecipe? map,  String? drawnMap,  ZoneEnemiesData enemies,  ZoneGatheringData gathering,  ZoneDropsData drops,  ZoneDangerData? danger,  ZoneBossData? boss,  List<String>? clearOpens,  bool once, @LocalizedTextConverter()  LocalizedText? notice,  String look)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int score,  int? levelMin,  int? levelMax, @LocalizedTextConverter()  LocalizedText? name,  MapRecipe? map,  String? drawnMap,  ZoneEnemiesData enemies,  ZoneGatheringData gathering,  ZoneDropsData drops,  ZoneDangerData? danger,  ZoneBossData? boss,  List<String>? clearOpens,  String? needsCleared,  bool once, @LocalizedTextConverter()  LocalizedText? notice,  String look)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ZoneData() when $default != null:
-return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_that.map,_that.drawnMap,_that.enemies,_that.gathering,_that.drops,_that.danger,_that.boss,_that.clearOpens,_that.once,_that.notice,_that.look);case _:
+return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_that.map,_that.drawnMap,_that.enemies,_that.gathering,_that.drops,_that.danger,_that.boss,_that.clearOpens,_that.needsCleared,_that.once,_that.notice,_that.look);case _:
   return orElse();
 
 }
@@ -6798,10 +7118,10 @@ return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int score,  int? levelMin,  int? levelMax, @LocalizedTextConverter()  LocalizedText? name,  MapRecipe? map,  String? drawnMap,  ZoneEnemiesData enemies,  ZoneGatheringData gathering,  ZoneDropsData drops,  ZoneDangerData? danger,  ZoneBossData? boss,  List<String>? clearOpens,  bool once, @LocalizedTextConverter()  LocalizedText? notice,  String look)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int score,  int? levelMin,  int? levelMax, @LocalizedTextConverter()  LocalizedText? name,  MapRecipe? map,  String? drawnMap,  ZoneEnemiesData enemies,  ZoneGatheringData gathering,  ZoneDropsData drops,  ZoneDangerData? danger,  ZoneBossData? boss,  List<String>? clearOpens,  String? needsCleared,  bool once, @LocalizedTextConverter()  LocalizedText? notice,  String look)  $default,) {final _that = this;
 switch (_that) {
 case _ZoneData():
-return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_that.map,_that.drawnMap,_that.enemies,_that.gathering,_that.drops,_that.danger,_that.boss,_that.clearOpens,_that.once,_that.notice,_that.look);case _:
+return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_that.map,_that.drawnMap,_that.enemies,_that.gathering,_that.drops,_that.danger,_that.boss,_that.clearOpens,_that.needsCleared,_that.once,_that.notice,_that.look);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -6818,10 +7138,10 @@ return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int score,  int? levelMin,  int? levelMax, @LocalizedTextConverter()  LocalizedText? name,  MapRecipe? map,  String? drawnMap,  ZoneEnemiesData enemies,  ZoneGatheringData gathering,  ZoneDropsData drops,  ZoneDangerData? danger,  ZoneBossData? boss,  List<String>? clearOpens,  bool once, @LocalizedTextConverter()  LocalizedText? notice,  String look)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int score,  int? levelMin,  int? levelMax, @LocalizedTextConverter()  LocalizedText? name,  MapRecipe? map,  String? drawnMap,  ZoneEnemiesData enemies,  ZoneGatheringData gathering,  ZoneDropsData drops,  ZoneDangerData? danger,  ZoneBossData? boss,  List<String>? clearOpens,  String? needsCleared,  bool once, @LocalizedTextConverter()  LocalizedText? notice,  String look)?  $default,) {final _that = this;
 switch (_that) {
 case _ZoneData() when $default != null:
-return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_that.map,_that.drawnMap,_that.enemies,_that.gathering,_that.drops,_that.danger,_that.boss,_that.clearOpens,_that.once,_that.notice,_that.look);case _:
+return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_that.map,_that.drawnMap,_that.enemies,_that.gathering,_that.drops,_that.danger,_that.boss,_that.clearOpens,_that.needsCleared,_that.once,_that.notice,_that.look);case _:
   return null;
 
 }
@@ -6833,7 +7153,7 @@ return $default(_that.id,_that.score,_that.levelMin,_that.levelMax,_that.name,_t
 @JsonSerializable()
 
 class _ZoneData implements ZoneData {
-  const _ZoneData({required this.id, required this.score, this.levelMin, this.levelMax, @LocalizedTextConverter() this.name, this.map, this.drawnMap, required this.enemies, required this.gathering, required this.drops, this.danger, this.boss,  List<String>? clearOpens, this.once = false, @LocalizedTextConverter() this.notice, this.look = 'grassland'}): _clearOpens = clearOpens;
+  const _ZoneData({required this.id, required this.score, this.levelMin, this.levelMax, @LocalizedTextConverter() this.name, this.map, this.drawnMap, required this.enemies, required this.gathering, required this.drops, this.danger, this.boss,  List<String>? clearOpens, this.needsCleared, this.once = false, @LocalizedTextConverter() this.notice, this.look = 'grassland'}): _clearOpens = clearOpens;
   factory _ZoneData.fromJson(Map<String, dynamic> json) => _$ZoneDataFromJson(json);
 
 @override final  String id;
@@ -6882,6 +7202,11 @@ class _ZoneData implements ZoneData {
   return EqualUnmodifiableListView(value);
 }
 
+/// For a safe zone: a danger zone whose boss must also have fallen
+/// before it opens (2026-11-22, 사용자: from the mushroom forest on,
+/// the region before's danger zone, so the regions get harder). The
+/// story or clearing still opens it; until then it shows but is shut.
+@override final  String? needsCleared;
 /// A story map played once (2026-11-14, 사용자): an event opens it, and
 /// once a run gets out of it the zone closes for good. Leaving early or
 /// falling keeps it open to try again.
@@ -6907,18 +7232,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ZoneData&&(identical(other.id, id) || other.id == id)&&(identical(other.score, score) || other.score == score)&&(identical(other.levelMin, levelMin) || other.levelMin == levelMin)&&(identical(other.levelMax, levelMax) || other.levelMax == levelMax)&&(identical(other.name, name) || other.name == name)&&(identical(other.map, map) || other.map == map)&&(identical(other.drawnMap, drawnMap) || other.drawnMap == drawnMap)&&(identical(other.enemies, enemies) || other.enemies == enemies)&&(identical(other.gathering, gathering) || other.gathering == gathering)&&(identical(other.drops, drops) || other.drops == drops)&&(identical(other.danger, danger) || other.danger == danger)&&(identical(other.boss, boss) || other.boss == boss)&&const DeepCollectionEquality().equals(other.clearOpens, _clearOpens)&&(identical(other.once, once) || other.once == once)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.look, look) || other.look == look));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ZoneData&&(identical(other.id, id) || other.id == id)&&(identical(other.score, score) || other.score == score)&&(identical(other.levelMin, levelMin) || other.levelMin == levelMin)&&(identical(other.levelMax, levelMax) || other.levelMax == levelMax)&&(identical(other.name, name) || other.name == name)&&(identical(other.map, map) || other.map == map)&&(identical(other.drawnMap, drawnMap) || other.drawnMap == drawnMap)&&(identical(other.enemies, enemies) || other.enemies == enemies)&&(identical(other.gathering, gathering) || other.gathering == gathering)&&(identical(other.drops, drops) || other.drops == drops)&&(identical(other.danger, danger) || other.danger == danger)&&(identical(other.boss, boss) || other.boss == boss)&&const DeepCollectionEquality().equals(other.clearOpens, _clearOpens)&&(identical(other.needsCleared, needsCleared) || other.needsCleared == needsCleared)&&(identical(other.once, once) || other.once == once)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.look, look) || other.look == look));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,score,levelMin,levelMax,name,map,drawnMap,enemies,gathering,drops,danger,boss,const DeepCollectionEquality().hash(_clearOpens),once,notice,look);
+    return Object.hash(runtimeType,id,score,levelMin,levelMax,name,map,drawnMap,enemies,gathering,drops,danger,boss,const DeepCollectionEquality().hash(_clearOpens),needsCleared,once,notice,look);
 }
 
 @override
 String toString() {
-    return 'ZoneData(id: $id, score: $score, levelMin: $levelMin, levelMax: $levelMax, name: $name, map: $map, drawnMap: $drawnMap, enemies: $enemies, gathering: $gathering, drops: $drops, danger: $danger, boss: $boss, clearOpens: $clearOpens, once: $once, notice: $notice, look: $look)';
+    return 'ZoneData(id: $id, score: $score, levelMin: $levelMin, levelMax: $levelMax, name: $name, map: $map, drawnMap: $drawnMap, enemies: $enemies, gathering: $gathering, drops: $drops, danger: $danger, boss: $boss, clearOpens: $clearOpens, needsCleared: $needsCleared, once: $once, notice: $notice, look: $look)';
 }
 
 
@@ -6929,7 +7254,7 @@ abstract mixin class _$ZoneDataCopyWith<$Res> implements $ZoneDataCopyWith<$Res>
   factory _$ZoneDataCopyWith(_ZoneData value, $Res Function(_ZoneData) _then) = __$ZoneDataCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int score, int? levelMin, int? levelMax,@LocalizedTextConverter() LocalizedText? name, MapRecipe? map, String? drawnMap, ZoneEnemiesData enemies, ZoneGatheringData gathering, ZoneDropsData drops, ZoneDangerData? danger, ZoneBossData? boss, List<String>? clearOpens, bool once,@LocalizedTextConverter() LocalizedText? notice, String look
+ String id, int score, int? levelMin, int? levelMax,@LocalizedTextConverter() LocalizedText? name, MapRecipe? map, String? drawnMap, ZoneEnemiesData enemies, ZoneGatheringData gathering, ZoneDropsData drops, ZoneDangerData? danger, ZoneBossData? boss, List<String>? clearOpens, String? needsCleared, bool once,@LocalizedTextConverter() LocalizedText? notice, String look
 });
 
 
@@ -6946,7 +7271,7 @@ class __$ZoneDataCopyWithImpl<$Res>
 
 /// Create a copy of ZoneData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? score = null,Object? levelMin = freezed,Object? levelMax = freezed,Object? name = freezed,Object? map = freezed,Object? drawnMap = freezed,Object? enemies = null,Object? gathering = null,Object? drops = null,Object? danger = freezed,Object? boss = freezed,Object? clearOpens = freezed,Object? once = null,Object? notice = freezed,Object? look = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? score = null,Object? levelMin = freezed,Object? levelMax = freezed,Object? name = freezed,Object? map = freezed,Object? drawnMap = freezed,Object? enemies = null,Object? gathering = null,Object? drops = null,Object? danger = freezed,Object? boss = freezed,Object? clearOpens = freezed,Object? needsCleared = freezed,Object? once = null,Object? notice = freezed,Object? look = null,}) {
   return _then(_ZoneData(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
@@ -6961,7 +7286,8 @@ as ZoneGatheringData,drops: null == drops ? _self.drops : drops // ignore: cast_
 as ZoneDropsData,danger: freezed == danger ? _self.danger : danger // ignore: cast_nullable_to_non_nullable
 as ZoneDangerData?,boss: freezed == boss ? _self.boss : boss // ignore: cast_nullable_to_non_nullable
 as ZoneBossData?,clearOpens: freezed == clearOpens ? _self._clearOpens : clearOpens // ignore: cast_nullable_to_non_nullable
-as List<String>?,once: null == once ? _self.once : once // ignore: cast_nullable_to_non_nullable
+as List<String>?,needsCleared: freezed == needsCleared ? _self.needsCleared : needsCleared // ignore: cast_nullable_to_non_nullable
+as String?,once: null == once ? _self.once : once // ignore: cast_nullable_to_non_nullable
 as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as LocalizedText?,look: null == look ? _self.look : look // ignore: cast_nullable_to_non_nullable
 as String,
@@ -7044,7 +7370,9 @@ mixin _$ZoneEnemiesData {
  double get keepAway;/// Shares of the player's sight and speed.
  double get sightMultiplier; double get speedMultiplier;/// Shares of each kind's health and damage: the same enemies, stronger
 /// in harder zones.
- double get hpMultiplier; double get damageMultiplier;
+ double get hpMultiplier; double get damageMultiplier;/// Elites placed apart from the rest, each kind [ZoneEliteData.count]
+/// times (2026-11-22, 사용자).
+ List<ZoneEliteData> get elites;
 /// Create a copy of ZoneEnemiesData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -7058,20 +7386,20 @@ $ZoneEnemiesDataCopyWith<ZoneEnemiesData> get copyWith => _$ZoneEnemiesDataCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as ZoneEnemiesData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ZoneEnemiesData&&(identical(other.count, _this.count) || other.count == _this.count)&&const DeepCollectionEquality().equals(other.kinds, _this.kinds)&&(identical(other.packs, _this.packs) || other.packs == _this.packs)&&(identical(other.packSizeMin, _this.packSizeMin) || other.packSizeMin == _this.packSizeMin)&&(identical(other.packSizeMax, _this.packSizeMax) || other.packSizeMax == _this.packSizeMax)&&const DeepCollectionEquality().equals(other.packKinds, _this.packKinds)&&(identical(other.keepAway, _this.keepAway) || other.keepAway == _this.keepAway)&&(identical(other.sightMultiplier, _this.sightMultiplier) || other.sightMultiplier == _this.sightMultiplier)&&(identical(other.speedMultiplier, _this.speedMultiplier) || other.speedMultiplier == _this.speedMultiplier)&&(identical(other.hpMultiplier, _this.hpMultiplier) || other.hpMultiplier == _this.hpMultiplier)&&(identical(other.damageMultiplier, _this.damageMultiplier) || other.damageMultiplier == _this.damageMultiplier));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ZoneEnemiesData&&(identical(other.count, _this.count) || other.count == _this.count)&&const DeepCollectionEquality().equals(other.kinds, _this.kinds)&&(identical(other.packs, _this.packs) || other.packs == _this.packs)&&(identical(other.packSizeMin, _this.packSizeMin) || other.packSizeMin == _this.packSizeMin)&&(identical(other.packSizeMax, _this.packSizeMax) || other.packSizeMax == _this.packSizeMax)&&const DeepCollectionEquality().equals(other.packKinds, _this.packKinds)&&(identical(other.keepAway, _this.keepAway) || other.keepAway == _this.keepAway)&&(identical(other.sightMultiplier, _this.sightMultiplier) || other.sightMultiplier == _this.sightMultiplier)&&(identical(other.speedMultiplier, _this.speedMultiplier) || other.speedMultiplier == _this.speedMultiplier)&&(identical(other.hpMultiplier, _this.hpMultiplier) || other.hpMultiplier == _this.hpMultiplier)&&(identical(other.damageMultiplier, _this.damageMultiplier) || other.damageMultiplier == _this.damageMultiplier)&&const DeepCollectionEquality().equals(other.elites, _this.elites));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ZoneEnemiesData;
-  return Object.hash(runtimeType,_this.count,const DeepCollectionEquality().hash(_this.kinds),_this.packs,_this.packSizeMin,_this.packSizeMax,const DeepCollectionEquality().hash(_this.packKinds),_this.keepAway,_this.sightMultiplier,_this.speedMultiplier,_this.hpMultiplier,_this.damageMultiplier);
+  return Object.hash(runtimeType,_this.count,const DeepCollectionEquality().hash(_this.kinds),_this.packs,_this.packSizeMin,_this.packSizeMax,const DeepCollectionEquality().hash(_this.packKinds),_this.keepAway,_this.sightMultiplier,_this.speedMultiplier,_this.hpMultiplier,_this.damageMultiplier,const DeepCollectionEquality().hash(_this.elites));
 }
 
 @override
 String toString() {
   final _this = this as ZoneEnemiesData;
-  return 'ZoneEnemiesData(count: ${_this.count}, kinds: ${_this.kinds}, packs: ${_this.packs}, packSizeMin: ${_this.packSizeMin}, packSizeMax: ${_this.packSizeMax}, packKinds: ${_this.packKinds}, keepAway: ${_this.keepAway}, sightMultiplier: ${_this.sightMultiplier}, speedMultiplier: ${_this.speedMultiplier}, hpMultiplier: ${_this.hpMultiplier}, damageMultiplier: ${_this.damageMultiplier})';
+  return 'ZoneEnemiesData(count: ${_this.count}, kinds: ${_this.kinds}, packs: ${_this.packs}, packSizeMin: ${_this.packSizeMin}, packSizeMax: ${_this.packSizeMax}, packKinds: ${_this.packKinds}, keepAway: ${_this.keepAway}, sightMultiplier: ${_this.sightMultiplier}, speedMultiplier: ${_this.speedMultiplier}, hpMultiplier: ${_this.hpMultiplier}, damageMultiplier: ${_this.damageMultiplier}, elites: ${_this.elites})';
 }
 
 
@@ -7082,7 +7410,7 @@ abstract mixin class $ZoneEnemiesDataCopyWith<$Res>  {
   factory $ZoneEnemiesDataCopyWith(ZoneEnemiesData value, $Res Function(ZoneEnemiesData) _then) = _$ZoneEnemiesDataCopyWithImpl;
 @useResult
 $Res call({
- int count, List<WeightedEnemyData> kinds, int packs, int packSizeMin, int packSizeMax, List<String> packKinds, double keepAway, double sightMultiplier, double speedMultiplier, double hpMultiplier, double damageMultiplier
+ int count, List<WeightedEnemyData> kinds, int packs, int packSizeMin, int packSizeMax, List<String> packKinds, double keepAway, double sightMultiplier, double speedMultiplier, double hpMultiplier, double damageMultiplier, List<ZoneEliteData> elites
 });
 
 
@@ -7099,7 +7427,7 @@ class _$ZoneEnemiesDataCopyWithImpl<$Res>
 
 /// Create a copy of ZoneEnemiesData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? kinds = null,Object? packs = null,Object? packSizeMin = null,Object? packSizeMax = null,Object? packKinds = null,Object? keepAway = null,Object? sightMultiplier = null,Object? speedMultiplier = null,Object? hpMultiplier = null,Object? damageMultiplier = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? kinds = null,Object? packs = null,Object? packSizeMin = null,Object? packSizeMax = null,Object? packKinds = null,Object? keepAway = null,Object? sightMultiplier = null,Object? speedMultiplier = null,Object? hpMultiplier = null,Object? damageMultiplier = null,Object? elites = null,}) {
   return _then(ZoneEnemiesData(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,kinds: null == kinds ? _self.kinds : kinds // ignore: cast_nullable_to_non_nullable
@@ -7112,7 +7440,8 @@ as double,sightMultiplier: null == sightMultiplier ? _self.sightMultiplier : sig
 as double,speedMultiplier: null == speedMultiplier ? _self.speedMultiplier : speedMultiplier // ignore: cast_nullable_to_non_nullable
 as double,hpMultiplier: null == hpMultiplier ? _self.hpMultiplier : hpMultiplier // ignore: cast_nullable_to_non_nullable
 as double,damageMultiplier: null == damageMultiplier ? _self.damageMultiplier : damageMultiplier // ignore: cast_nullable_to_non_nullable
-as double,
+as double,elites: null == elites ? _self.elites : elites // ignore: cast_nullable_to_non_nullable
+as List<ZoneEliteData>,
   ));
 }
 
@@ -7197,10 +7526,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  List<WeightedEnemyData> kinds,  int packs,  int packSizeMin,  int packSizeMax,  List<String> packKinds,  double keepAway,  double sightMultiplier,  double speedMultiplier,  double hpMultiplier,  double damageMultiplier)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  List<WeightedEnemyData> kinds,  int packs,  int packSizeMin,  int packSizeMax,  List<String> packKinds,  double keepAway,  double sightMultiplier,  double speedMultiplier,  double hpMultiplier,  double damageMultiplier,  List<ZoneEliteData> elites)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ZoneEnemiesData() when $default != null:
-return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.packSizeMax,_that.packKinds,_that.keepAway,_that.sightMultiplier,_that.speedMultiplier,_that.hpMultiplier,_that.damageMultiplier);case _:
+return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.packSizeMax,_that.packKinds,_that.keepAway,_that.sightMultiplier,_that.speedMultiplier,_that.hpMultiplier,_that.damageMultiplier,_that.elites);case _:
   return orElse();
 
 }
@@ -7218,10 +7547,10 @@ return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.pack
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  List<WeightedEnemyData> kinds,  int packs,  int packSizeMin,  int packSizeMax,  List<String> packKinds,  double keepAway,  double sightMultiplier,  double speedMultiplier,  double hpMultiplier,  double damageMultiplier)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  List<WeightedEnemyData> kinds,  int packs,  int packSizeMin,  int packSizeMax,  List<String> packKinds,  double keepAway,  double sightMultiplier,  double speedMultiplier,  double hpMultiplier,  double damageMultiplier,  List<ZoneEliteData> elites)  $default,) {final _that = this;
 switch (_that) {
 case _ZoneEnemiesData():
-return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.packSizeMax,_that.packKinds,_that.keepAway,_that.sightMultiplier,_that.speedMultiplier,_that.hpMultiplier,_that.damageMultiplier);case _:
+return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.packSizeMax,_that.packKinds,_that.keepAway,_that.sightMultiplier,_that.speedMultiplier,_that.hpMultiplier,_that.damageMultiplier,_that.elites);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -7238,10 +7567,10 @@ return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.pack
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  List<WeightedEnemyData> kinds,  int packs,  int packSizeMin,  int packSizeMax,  List<String> packKinds,  double keepAway,  double sightMultiplier,  double speedMultiplier,  double hpMultiplier,  double damageMultiplier)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  List<WeightedEnemyData> kinds,  int packs,  int packSizeMin,  int packSizeMax,  List<String> packKinds,  double keepAway,  double sightMultiplier,  double speedMultiplier,  double hpMultiplier,  double damageMultiplier,  List<ZoneEliteData> elites)?  $default,) {final _that = this;
 switch (_that) {
 case _ZoneEnemiesData() when $default != null:
-return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.packSizeMax,_that.packKinds,_that.keepAway,_that.sightMultiplier,_that.speedMultiplier,_that.hpMultiplier,_that.damageMultiplier);case _:
+return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.packSizeMax,_that.packKinds,_that.keepAway,_that.sightMultiplier,_that.speedMultiplier,_that.hpMultiplier,_that.damageMultiplier,_that.elites);case _:
   return null;
 
 }
@@ -7253,7 +7582,7 @@ return $default(_that.count,_that.kinds,_that.packs,_that.packSizeMin,_that.pack
 @JsonSerializable()
 
 class _ZoneEnemiesData implements ZoneEnemiesData {
-  const _ZoneEnemiesData({required this.count, required  List<WeightedEnemyData> kinds, this.packs = 0, this.packSizeMin = 0, this.packSizeMax = 0,  List<String> packKinds = const <String>[], required this.keepAway, required this.sightMultiplier, required this.speedMultiplier, this.hpMultiplier = 1.0, this.damageMultiplier = 1.0}): _kinds = kinds,_packKinds = packKinds;
+  const _ZoneEnemiesData({required this.count, required  List<WeightedEnemyData> kinds, this.packs = 0, this.packSizeMin = 0, this.packSizeMax = 0,  List<String> packKinds = const <String>[], required this.keepAway, required this.sightMultiplier, required this.speedMultiplier, this.hpMultiplier = 1.0, this.damageMultiplier = 1.0,  List<ZoneEliteData> elites = const <ZoneEliteData>[]}): _kinds = kinds,_packKinds = packKinds,_elites = elites;
   factory _ZoneEnemiesData.fromJson(Map<String, dynamic> json) => _$ZoneEnemiesDataFromJson(json);
 
 /// Lone enemies, each picked by weight from [kinds].
@@ -7285,6 +7614,17 @@ class _ZoneEnemiesData implements ZoneEnemiesData {
 /// in harder zones.
 @override@JsonKey() final  double hpMultiplier;
 @override@JsonKey() final  double damageMultiplier;
+/// Elites placed apart from the rest, each kind [ZoneEliteData.count]
+/// times (2026-11-22, 사용자).
+ final  List<ZoneEliteData> _elites;
+/// Elites placed apart from the rest, each kind [ZoneEliteData.count]
+/// times (2026-11-22, 사용자).
+@override@JsonKey() List<ZoneEliteData> get elites {
+  if (_elites is EqualUnmodifiableListView) return _elites;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_elites);
+}
+
 
 /// Create a copy of ZoneEnemiesData
 /// with the given fields replaced by the non-null parameter values.
@@ -7299,18 +7639,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ZoneEnemiesData&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.kinds, _kinds)&&(identical(other.packs, packs) || other.packs == packs)&&(identical(other.packSizeMin, packSizeMin) || other.packSizeMin == packSizeMin)&&(identical(other.packSizeMax, packSizeMax) || other.packSizeMax == packSizeMax)&&const DeepCollectionEquality().equals(other.packKinds, _packKinds)&&(identical(other.keepAway, keepAway) || other.keepAway == keepAway)&&(identical(other.sightMultiplier, sightMultiplier) || other.sightMultiplier == sightMultiplier)&&(identical(other.speedMultiplier, speedMultiplier) || other.speedMultiplier == speedMultiplier)&&(identical(other.hpMultiplier, hpMultiplier) || other.hpMultiplier == hpMultiplier)&&(identical(other.damageMultiplier, damageMultiplier) || other.damageMultiplier == damageMultiplier));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ZoneEnemiesData&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.kinds, _kinds)&&(identical(other.packs, packs) || other.packs == packs)&&(identical(other.packSizeMin, packSizeMin) || other.packSizeMin == packSizeMin)&&(identical(other.packSizeMax, packSizeMax) || other.packSizeMax == packSizeMax)&&const DeepCollectionEquality().equals(other.packKinds, _packKinds)&&(identical(other.keepAway, keepAway) || other.keepAway == keepAway)&&(identical(other.sightMultiplier, sightMultiplier) || other.sightMultiplier == sightMultiplier)&&(identical(other.speedMultiplier, speedMultiplier) || other.speedMultiplier == speedMultiplier)&&(identical(other.hpMultiplier, hpMultiplier) || other.hpMultiplier == hpMultiplier)&&(identical(other.damageMultiplier, damageMultiplier) || other.damageMultiplier == damageMultiplier)&&const DeepCollectionEquality().equals(other.elites, _elites));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,count,const DeepCollectionEquality().hash(_kinds),packs,packSizeMin,packSizeMax,const DeepCollectionEquality().hash(_packKinds),keepAway,sightMultiplier,speedMultiplier,hpMultiplier,damageMultiplier);
+    return Object.hash(runtimeType,count,const DeepCollectionEquality().hash(_kinds),packs,packSizeMin,packSizeMax,const DeepCollectionEquality().hash(_packKinds),keepAway,sightMultiplier,speedMultiplier,hpMultiplier,damageMultiplier,const DeepCollectionEquality().hash(_elites));
 }
 
 @override
 String toString() {
-    return 'ZoneEnemiesData(count: $count, kinds: $kinds, packs: $packs, packSizeMin: $packSizeMin, packSizeMax: $packSizeMax, packKinds: $packKinds, keepAway: $keepAway, sightMultiplier: $sightMultiplier, speedMultiplier: $speedMultiplier, hpMultiplier: $hpMultiplier, damageMultiplier: $damageMultiplier)';
+    return 'ZoneEnemiesData(count: $count, kinds: $kinds, packs: $packs, packSizeMin: $packSizeMin, packSizeMax: $packSizeMax, packKinds: $packKinds, keepAway: $keepAway, sightMultiplier: $sightMultiplier, speedMultiplier: $speedMultiplier, hpMultiplier: $hpMultiplier, damageMultiplier: $damageMultiplier, elites: $elites)';
 }
 
 
@@ -7321,7 +7661,7 @@ abstract mixin class _$ZoneEnemiesDataCopyWith<$Res> implements $ZoneEnemiesData
   factory _$ZoneEnemiesDataCopyWith(_ZoneEnemiesData value, $Res Function(_ZoneEnemiesData) _then) = __$ZoneEnemiesDataCopyWithImpl;
 @override @useResult
 $Res call({
- int count, List<WeightedEnemyData> kinds, int packs, int packSizeMin, int packSizeMax, List<String> packKinds, double keepAway, double sightMultiplier, double speedMultiplier, double hpMultiplier, double damageMultiplier
+ int count, List<WeightedEnemyData> kinds, int packs, int packSizeMin, int packSizeMax, List<String> packKinds, double keepAway, double sightMultiplier, double speedMultiplier, double hpMultiplier, double damageMultiplier, List<ZoneEliteData> elites
 });
 
 
@@ -7338,7 +7678,7 @@ class __$ZoneEnemiesDataCopyWithImpl<$Res>
 
 /// Create a copy of ZoneEnemiesData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? kinds = null,Object? packs = null,Object? packSizeMin = null,Object? packSizeMax = null,Object? packKinds = null,Object? keepAway = null,Object? sightMultiplier = null,Object? speedMultiplier = null,Object? hpMultiplier = null,Object? damageMultiplier = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? kinds = null,Object? packs = null,Object? packSizeMin = null,Object? packSizeMax = null,Object? packKinds = null,Object? keepAway = null,Object? sightMultiplier = null,Object? speedMultiplier = null,Object? hpMultiplier = null,Object? damageMultiplier = null,Object? elites = null,}) {
   return _then(_ZoneEnemiesData(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,kinds: null == kinds ? _self._kinds : kinds // ignore: cast_nullable_to_non_nullable
@@ -7351,7 +7691,281 @@ as double,sightMultiplier: null == sightMultiplier ? _self.sightMultiplier : sig
 as double,speedMultiplier: null == speedMultiplier ? _self.speedMultiplier : speedMultiplier // ignore: cast_nullable_to_non_nullable
 as double,hpMultiplier: null == hpMultiplier ? _self.hpMultiplier : hpMultiplier // ignore: cast_nullable_to_non_nullable
 as double,damageMultiplier: null == damageMultiplier ? _self.damageMultiplier : damageMultiplier // ignore: cast_nullable_to_non_nullable
-as double,
+as double,elites: null == elites ? _self._elites : elites // ignore: cast_nullable_to_non_nullable
+as List<ZoneEliteData>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ZoneEliteData {
+
+ String get enemy; int get count;
+/// Create a copy of ZoneEliteData
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ZoneEliteDataCopyWith<ZoneEliteData> get copyWith => _$ZoneEliteDataCopyWithImpl<ZoneEliteData>(this as ZoneEliteData, _$identity);
+
+  /// Serializes this ZoneEliteData to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ZoneEliteData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ZoneEliteData&&(identical(other.enemy, _this.enemy) || other.enemy == _this.enemy)&&(identical(other.count, _this.count) || other.count == _this.count));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ZoneEliteData;
+  return Object.hash(runtimeType,_this.enemy,_this.count);
+}
+
+@override
+String toString() {
+  final _this = this as ZoneEliteData;
+  return 'ZoneEliteData(enemy: ${_this.enemy}, count: ${_this.count})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ZoneEliteDataCopyWith<$Res>  {
+  factory $ZoneEliteDataCopyWith(ZoneEliteData value, $Res Function(ZoneEliteData) _then) = _$ZoneEliteDataCopyWithImpl;
+@useResult
+$Res call({
+ String enemy, int count
+});
+
+
+
+
+}
+/// @nodoc
+class _$ZoneEliteDataCopyWithImpl<$Res>
+    implements $ZoneEliteDataCopyWith<$Res> {
+  _$ZoneEliteDataCopyWithImpl(this._self, this._then);
+
+  final ZoneEliteData _self;
+  final $Res Function(ZoneEliteData) _then;
+
+/// Create a copy of ZoneEliteData
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? enemy = null,Object? count = null,}) {
+  return _then(ZoneEliteData(
+enemy: null == enemy ? _self.enemy : enemy // ignore: cast_nullable_to_non_nullable
+as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ZoneEliteData].
+extension ZoneEliteDataPatterns on ZoneEliteData {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ZoneEliteData value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ZoneEliteData() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ZoneEliteData value)  $default,){
+final _that = this;
+switch (_that) {
+case _ZoneEliteData():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ZoneEliteData value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ZoneEliteData() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String enemy,  int count)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ZoneEliteData() when $default != null:
+return $default(_that.enemy,_that.count);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String enemy,  int count)  $default,) {final _that = this;
+switch (_that) {
+case _ZoneEliteData():
+return $default(_that.enemy,_that.count);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String enemy,  int count)?  $default,) {final _that = this;
+switch (_that) {
+case _ZoneEliteData() when $default != null:
+return $default(_that.enemy,_that.count);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ZoneEliteData implements ZoneEliteData {
+  const _ZoneEliteData({required this.enemy, required this.count});
+  factory _ZoneEliteData.fromJson(Map<String, dynamic> json) => _$ZoneEliteDataFromJson(json);
+
+@override final  String enemy;
+@override final  int count;
+
+/// Create a copy of ZoneEliteData
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ZoneEliteDataCopyWith<_ZoneEliteData> get copyWith => __$ZoneEliteDataCopyWithImpl<_ZoneEliteData>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ZoneEliteDataToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ZoneEliteData&&(identical(other.enemy, enemy) || other.enemy == enemy)&&(identical(other.count, count) || other.count == count));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,enemy,count);
+}
+
+@override
+String toString() {
+    return 'ZoneEliteData(enemy: $enemy, count: $count)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ZoneEliteDataCopyWith<$Res> implements $ZoneEliteDataCopyWith<$Res> {
+  factory _$ZoneEliteDataCopyWith(_ZoneEliteData value, $Res Function(_ZoneEliteData) _then) = __$ZoneEliteDataCopyWithImpl;
+@override @useResult
+$Res call({
+ String enemy, int count
+});
+
+
+
+
+}
+/// @nodoc
+class __$ZoneEliteDataCopyWithImpl<$Res>
+    implements _$ZoneEliteDataCopyWith<$Res> {
+  __$ZoneEliteDataCopyWithImpl(this._self, this._then);
+
+  final _ZoneEliteData _self;
+  final $Res Function(_ZoneEliteData) _then;
+
+/// Create a copy of ZoneEliteData
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? enemy = null,Object? count = null,}) {
+  return _then(_ZoneEliteData(
+enemy: null == enemy ? _self.enemy : enemy // ignore: cast_nullable_to_non_nullable
+as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

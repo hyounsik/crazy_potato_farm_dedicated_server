@@ -768,6 +768,12 @@ _EnemyData _$EnemyDataFromJson(Map<String, dynamic> json) => $checkedCreate(
         'boss',
         (v) => v == null ? null : BossData.fromJson(v as Map<String, dynamic>),
       ),
+      charge: $checkedConvert(
+        'charge',
+        (v) => v == null
+            ? null
+            : EnemyChargeData.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -792,6 +798,7 @@ Map<String, dynamic> _$EnemyDataToJson(_EnemyData instance) =>
       'bullet_speed': instance.bulletSpeed,
       'flies': instance.flies,
       'boss': instance.boss?.toJson(),
+      'charge': instance.charge?.toJson(),
     };
 
 const _$EnemyTemperEnumMap = {
@@ -803,6 +810,41 @@ const _$EnemyAttackEnumMap = {
   EnemyAttack.melee: 'melee',
   EnemyAttack.ranged: 'ranged',
 };
+
+_EnemyChargeData _$EnemyChargeDataFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      '_EnemyChargeData',
+      json,
+      ($checkedConvert) {
+        final val = _EnemyChargeData(
+          everySeconds: $checkedConvert(
+            'every_seconds',
+            (v) => (v as num).toDouble(),
+          ),
+          telegraphSeconds: $checkedConvert(
+            'telegraph_seconds',
+            (v) => (v as num).toDouble(),
+          ),
+          speed: $checkedConvert('speed', (v) => (v as num).toDouble()),
+          distance: $checkedConvert('distance', (v) => (v as num).toDouble()),
+          damage: $checkedConvert('damage', (v) => (v as num).toDouble()),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'everySeconds': 'every_seconds',
+        'telegraphSeconds': 'telegraph_seconds',
+      },
+    );
+
+Map<String, dynamic> _$EnemyChargeDataToJson(_EnemyChargeData instance) =>
+    <String, dynamic>{
+      'every_seconds': instance.everySeconds,
+      'telegraph_seconds': instance.telegraphSeconds,
+      'speed': instance.speed,
+      'distance': instance.distance,
+      'damage': instance.damage,
+    };
 
 _BossData _$BossDataFromJson(Map<String, dynamic> json) => $checkedCreate(
   '_BossData',
@@ -1174,6 +1216,7 @@ _ZoneData _$ZoneDataFromJson(Map<String, dynamic> json) => $checkedCreate(
         'clear_opens',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
       ),
+      needsCleared: $checkedConvert('needs_cleared', (v) => v as String?),
       once: $checkedConvert('once', (v) => v as bool? ?? false),
       notice: $checkedConvert(
         'notice',
@@ -1191,6 +1234,7 @@ _ZoneData _$ZoneDataFromJson(Map<String, dynamic> json) => $checkedCreate(
     'levelMax': 'level_max',
     'drawnMap': 'drawn_map',
     'clearOpens': 'clear_opens',
+    'needsCleared': 'needs_cleared',
   },
 );
 
@@ -1211,6 +1255,7 @@ Map<String, dynamic> _$ZoneDataToJson(_ZoneData instance) => <String, dynamic>{
   'danger': instance.danger?.toJson(),
   'boss': instance.boss?.toJson(),
   'clear_opens': instance.clearOpens,
+  'needs_cleared': instance.needsCleared,
   'once': instance.once,
   'notice': _$JsonConverterToJson<Object, LocalizedText>(
     instance.notice,
@@ -1229,67 +1274,74 @@ Json? _$JsonConverterToJson<Json, Value>(
   Json? Function(Value value) toJson,
 ) => value == null ? null : toJson(value);
 
-_ZoneEnemiesData _$ZoneEnemiesDataFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      '_ZoneEnemiesData',
-      json,
-      ($checkedConvert) {
-        final val = _ZoneEnemiesData(
-          count: $checkedConvert('count', (v) => (v as num).toInt()),
-          kinds: $checkedConvert(
-            'kinds',
-            (v) => (v as List<dynamic>)
-                .map(
-                  (e) => WeightedEnemyData.fromJson(e as Map<String, dynamic>),
-                )
-                .toList(),
-          ),
-          packs: $checkedConvert('packs', (v) => (v as num?)?.toInt() ?? 0),
-          packSizeMin: $checkedConvert(
-            'pack_size_min',
-            (v) => (v as num?)?.toInt() ?? 0,
-          ),
-          packSizeMax: $checkedConvert(
-            'pack_size_max',
-            (v) => (v as num?)?.toInt() ?? 0,
-          ),
-          packKinds: $checkedConvert(
-            'pack_kinds',
-            (v) =>
-                (v as List<dynamic>?)?.map((e) => e as String).toList() ??
-                const <String>[],
-          ),
-          keepAway: $checkedConvert('keep_away', (v) => (v as num).toDouble()),
-          sightMultiplier: $checkedConvert(
-            'sight_multiplier',
-            (v) => (v as num).toDouble(),
-          ),
-          speedMultiplier: $checkedConvert(
-            'speed_multiplier',
-            (v) => (v as num).toDouble(),
-          ),
-          hpMultiplier: $checkedConvert(
-            'hp_multiplier',
-            (v) => (v as num?)?.toDouble() ?? 1.0,
-          ),
-          damageMultiplier: $checkedConvert(
-            'damage_multiplier',
-            (v) => (v as num?)?.toDouble() ?? 1.0,
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {
-        'packSizeMin': 'pack_size_min',
-        'packSizeMax': 'pack_size_max',
-        'packKinds': 'pack_kinds',
-        'keepAway': 'keep_away',
-        'sightMultiplier': 'sight_multiplier',
-        'speedMultiplier': 'speed_multiplier',
-        'hpMultiplier': 'hp_multiplier',
-        'damageMultiplier': 'damage_multiplier',
-      },
+_ZoneEnemiesData _$ZoneEnemiesDataFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  '_ZoneEnemiesData',
+  json,
+  ($checkedConvert) {
+    final val = _ZoneEnemiesData(
+      count: $checkedConvert('count', (v) => (v as num).toInt()),
+      kinds: $checkedConvert(
+        'kinds',
+        (v) => (v as List<dynamic>)
+            .map((e) => WeightedEnemyData.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      packs: $checkedConvert('packs', (v) => (v as num?)?.toInt() ?? 0),
+      packSizeMin: $checkedConvert(
+        'pack_size_min',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
+      packSizeMax: $checkedConvert(
+        'pack_size_max',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
+      packKinds: $checkedConvert(
+        'pack_kinds',
+        (v) =>
+            (v as List<dynamic>?)?.map((e) => e as String).toList() ??
+            const <String>[],
+      ),
+      keepAway: $checkedConvert('keep_away', (v) => (v as num).toDouble()),
+      sightMultiplier: $checkedConvert(
+        'sight_multiplier',
+        (v) => (v as num).toDouble(),
+      ),
+      speedMultiplier: $checkedConvert(
+        'speed_multiplier',
+        (v) => (v as num).toDouble(),
+      ),
+      hpMultiplier: $checkedConvert(
+        'hp_multiplier',
+        (v) => (v as num?)?.toDouble() ?? 1.0,
+      ),
+      damageMultiplier: $checkedConvert(
+        'damage_multiplier',
+        (v) => (v as num?)?.toDouble() ?? 1.0,
+      ),
+      elites: $checkedConvert(
+        'elites',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => ZoneEliteData.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <ZoneEliteData>[],
+      ),
     );
+    return val;
+  },
+  fieldKeyMap: const {
+    'packSizeMin': 'pack_size_min',
+    'packSizeMax': 'pack_size_max',
+    'packKinds': 'pack_kinds',
+    'keepAway': 'keep_away',
+    'sightMultiplier': 'sight_multiplier',
+    'speedMultiplier': 'speed_multiplier',
+    'hpMultiplier': 'hp_multiplier',
+    'damageMultiplier': 'damage_multiplier',
+  },
+);
 
 Map<String, dynamic> _$ZoneEnemiesDataToJson(_ZoneEnemiesData instance) =>
     <String, dynamic>{
@@ -1304,7 +1356,20 @@ Map<String, dynamic> _$ZoneEnemiesDataToJson(_ZoneEnemiesData instance) =>
       'speed_multiplier': instance.speedMultiplier,
       'hp_multiplier': instance.hpMultiplier,
       'damage_multiplier': instance.damageMultiplier,
+      'elites': instance.elites.map((e) => e.toJson()).toList(),
     };
+
+_ZoneEliteData _$ZoneEliteDataFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('_ZoneEliteData', json, ($checkedConvert) {
+      final val = _ZoneEliteData(
+        enemy: $checkedConvert('enemy', (v) => v as String),
+        count: $checkedConvert('count', (v) => (v as num).toInt()),
+      );
+      return val;
+    });
+
+Map<String, dynamic> _$ZoneEliteDataToJson(_ZoneEliteData instance) =>
+    <String, dynamic>{'enemy': instance.enemy, 'count': instance.count};
 
 _WeightedEnemyData _$WeightedEnemyDataFromJson(Map<String, dynamic> json) =>
     $checkedCreate('_WeightedEnemyData', json, ($checkedConvert) {

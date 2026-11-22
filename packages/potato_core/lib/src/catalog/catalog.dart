@@ -978,6 +978,17 @@ final class Catalog {
       check.positiveNumber('$path.range', enemy.range);
       check.positiveNumber('$path.bullet_speed', enemy.bulletSpeed);
     }
+    if (enemy.charge case final charge?) {
+      check.positiveNumber('$path.charge.every_seconds', charge.everySeconds);
+      check.atLeastNumber(
+        '$path.charge.telegraph_seconds',
+        charge.telegraphSeconds,
+        0,
+      );
+      check.positiveNumber('$path.charge.speed', charge.speed);
+      check.positiveNumber('$path.charge.distance', charge.distance);
+      check.positiveNumber('$path.charge.damage', charge.damage);
+    }
     if (enemy.boss case final boss?) {
       final at = '$path.boss';
       // A charge and a spray are optional: 0 leaves them out.
@@ -1467,6 +1478,26 @@ final class Catalog {
       for (final (index, id) in (zone.clearOpens ?? const <String>[]).indexed) {
         if (!zones.containsKey(id)) {
           missing('zones', '${zone.id}.clear_opens[$index]', 'zone', id);
+        }
+      }
+      if (zone.needsCleared case final id?) {
+        if (zones[id]?.danger == null || zones[id]?.boss == null) {
+          missing(
+            'zones',
+            '${zone.id}.needs_cleared',
+            'danger zone with a boss',
+            id,
+          );
+        }
+      }
+      for (final (index, elite) in zone.enemies.elites.indexed) {
+        if (!enemies.containsKey(elite.enemy)) {
+          missing(
+            'zones',
+            '${zone.id}.enemies.elites[$index]',
+            'enemy',
+            elite.enemy,
+          );
         }
       }
     }

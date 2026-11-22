@@ -299,17 +299,27 @@ final class FarmSimulation {
   /// A later region cleared counts every region before it as cleared
   /// (2026-11-09, 사용자): farms played under the old chapters may hold a
   /// later boss without the earlier ones.
+  ///
+  /// A region's safe zone opened by the story counts every region before
+  /// it as cleared too (2026-11-22, 사용자): the chapters open the next
+  /// region only after the boss before, but saves from before boss kills
+  /// were counted, or moved on with the story test tool, hold none.
   Iterable<String> get clearedZones sync* {
     var best = -1;
+    var opened = -1;
     for (final zone in catalog.zones.values) {
-      if (zone.clearOpens == null || zone.score <= best) continue;
+      if (zone.clearOpens == null) continue;
       if ((totals.bossKills[zone.id] ?? 0) > 0 ||
           _unlocked.contains(StoryUnlock.clear(zone.id))) {
-        best = zone.score;
+        best = math.max(best, zone.score);
+      }
+      if (_unlocked.contains(StoryUnlock.zone(zone.id))) {
+        opened = math.max(opened, zone.score);
       }
     }
     for (final zone in catalog.zones.values) {
-      if (zone.clearOpens != null && zone.score <= best) yield zone.id;
+      if (zone.clearOpens == null) continue;
+      if (zone.score <= best || zone.score < opened) yield zone.id;
     }
   }
 
@@ -3103,6 +3113,17 @@ final class FarmSimulation {
     final event = catalog.story.events.where((e) => e.id == id).firstOrNull;
     if (event == null || _storyDone.containsKey(id)) {
       return FarmRejection.nothingToClaim;
+    }
+    // Its boss goals count as met in the totals too, so what clearing
+    // opens follows (2026-11-22, 사용자).
+    for (final goal in event.goals) {
+      final zone = goal.zone;
+      if (goal.kind != StoryGoalKind.bossKills || zone == null) continue;
+      totals.bossKills.update(
+        zone,
+        (n) => math.max(n, goal.count),
+        ifAbsent: () => goal.count,
+      );
     }
     _finishStory(event);
     _advanceStory();

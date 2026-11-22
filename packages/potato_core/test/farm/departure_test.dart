@@ -285,6 +285,36 @@ void main() {
     expect(farm.clearedZones, containsAll(['sample_zone', 'sample_danger']));
   });
 
+  test('a region opened by the story counts the ones before it as cleared '
+      '(2026-11-22)', () {
+    final two = sampleCatalogWith((files) {
+      final zones = (files['zones']! as Map<String, dynamic>)['zones']!;
+      for (final zone in zones as List<Object?>) {
+        final z = zone! as Map<String, dynamic>;
+        if (z['id'] == 'sample_danger') {
+          z['score'] = 9;
+          z['clear_opens'] = <String>[];
+          z.remove('danger');
+        }
+      }
+      final story = files['story']! as Map<String, dynamic>;
+      story['locked'] = ['zone:sample_danger'];
+      story['events'] = [
+        {
+          'id': 'next_region',
+          'goals': <Object?>[],
+          'unlocks': ['zone:sample_danger'],
+        },
+      ];
+    });
+    final farm = FarmSimulation.newFarm(two, seed: 1);
+    expect(farm.clearedZones, isEmpty);
+    farm.apply(const FarmCommand.finishStory(event: 'next_region'));
+    expect(farm.isUnlocked('zone:sample_danger'), isTrue);
+    expect(farm.clearedZones, ['sample_zone'], reason: 'the one before');
+    expect(farm.totals.bossKills, isEmpty);
+  });
+
   test('any danger zone may be played from the first region up '
       '(2026-11-09)', () {
     final raised = sampleCatalogWith((files) {

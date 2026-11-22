@@ -285,6 +285,26 @@ void main() {
     );
   });
 
+  test('finishing a boss goal at once counts the boss (2026-11-22)', () {
+    final boss = sampleCatalogWith((files) {
+      final story = files['story']! as Map<String, dynamic>;
+      story['locked'] = ['zone:sample_danger'];
+      story['events'] = [
+        {
+          'id': 'boss',
+          'goals': [
+            {'kind': 'boss_kills', 'zone': 'sample_zone', 'count': 1},
+          ],
+        },
+      ];
+    });
+    final farm = FarmSimulation.newFarm(boss, seed: 1);
+    expect(farm.zoneOpen('sample_danger'), isFalse);
+    expect(farm.apply(const FarmCommand.finishStory(event: 'boss')), isNull);
+    expect(farm.totals.bossKills, {'sample_zone': 1});
+    expect(farm.zoneOpen('sample_danger'), isTrue);
+  });
+
   test('goals already met finish a chain of events at once', () {
     final quick = sampleCatalogWith((files) {
       files['story'] = {

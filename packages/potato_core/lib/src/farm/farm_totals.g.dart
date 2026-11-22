@@ -51,6 +51,10 @@ FarmTotals _$FarmTotalsFromJson(Map<String, dynamic> json) => $checkedCreate(
         'seeds_bred',
         (v) => (v as num?)?.toInt() ?? 0,
       ),
+      potatoesRevived: $checkedConvert(
+        'potatoes_revived',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
       escapes: $checkedConvert(
         'escapes',
         (v) => (v as Map<String, dynamic>?)?.map(
@@ -83,6 +87,7 @@ FarmTotals _$FarmTotalsFromJson(Map<String, dynamic> json) => $checkedCreate(
     'potatoesDied': 'potatoes_died',
     'potatoesTrained': 'potatoes_trained',
     'seedsBred': 'seeds_bred',
+    'potatoesRevived': 'potatoes_revived',
     'bossKills': 'boss_kills',
   },
 );
@@ -99,6 +104,7 @@ Map<String, dynamic> _$FarmTotalsToJson(FarmTotals instance) =>
       'potatoes_died': instance.potatoesDied,
       'potatoes_trained': instance.potatoesTrained,
       'seeds_bred': instance.seedsBred,
+      'potatoes_revived': instance.potatoesRevived,
       'escapes': instance.escapes,
       'boss_kills': instance.bossKills,
       'actions': instance.actions,

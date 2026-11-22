@@ -535,6 +535,13 @@ void main() {
       expect(revived.from, Grade.normal);
       expect(revived.seed!.ability, 'food.plain');
       expect(farm.seeds.count(_normal), before + 1);
+      // A revival that brought a seed back counts (2026-11-22, 사용자).
+      expect(
+        farm.storyGoalCount(
+          const StoryGoalData(kind: StoryGoalKind.potatoesRevived, count: 1),
+        ),
+        1,
+      );
       expect(farm.graves, isEmpty);
       expect(
         farm.apply(FarmCommand.revive(potatoId: id)),

@@ -164,6 +164,7 @@ const _$StoryGoalKindEnumMap = {
   StoryGoalKind.blocks: 'blocks',
   StoryGoalKind.potatoesTrained: 'potatoes_trained',
   StoryGoalKind.seedsBred: 'seeds_bred',
+  StoryGoalKind.potatoesRevived: 'potatoes_revived',
   StoryGoalKind.action: 'action',
   StoryGoalKind.wait: 'wait',
 };

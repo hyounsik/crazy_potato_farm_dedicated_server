@@ -3050,6 +3050,7 @@ final class FarmSimulation {
         ),
         StoryGoalKind.potatoesTrained => totals.potatoesTrained,
         StoryGoalKind.seedsBred => totals.seedsBred,
+        StoryGoalKind.potatoesRevived => totals.potatoesRevived,
         StoryGoalKind.action => totals.actions[goal.action] ?? 0,
         StoryGoalKind.wait => (_tick - since) * _rules.farm.stepMillis ~/ 1000,
       };
@@ -3182,6 +3183,7 @@ final class FarmSimulation {
     food -= cost;
     final potato = _graves.removeAt(index);
     final works = _random.chance(reviveChance(potato, atShrine: atShrine));
+    if (works) totals.potatoesRevived++;
     _events.add(
       FarmEvent.revived(
         potatoId: potatoId,

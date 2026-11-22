@@ -20,6 +20,7 @@ final class FarmTotals {
     this.potatoesDied = 0,
     this.potatoesTrained = 0,
     this.seedsBred = 0,
+    this.potatoesRevived = 0,
     Map<String, int>? escapes,
     Map<String, int>? bossKills,
     Map<String, int>? actions,
@@ -53,6 +54,10 @@ final class FarmTotals {
   /// the first).
   int seedsBred;
 
+  /// Revivals that brought a seed back (2026-11-22, 사용자: chapter 7
+  /// starts on the first).
+  int potatoesRevived;
+
   /// Successful runs, by zone id.
   final Map<String, int> escapes;
 
@@ -77,6 +82,7 @@ final class FarmTotals {
     potatoesDied: potatoesDied - before.potatoesDied,
     potatoesTrained: potatoesTrained - before.potatoesTrained,
     seedsBred: seedsBred - before.seedsBred,
+    potatoesRevived: potatoesRevived - before.potatoesRevived,
     escapes: {
       for (final MapEntry(:key, :value) in escapes.entries)
         if (value - (before.escapes[key] ?? 0) != 0)

@@ -210,6 +210,11 @@ enum StoryGoalKind {
   /// 5 ends when the first new seed comes up).
   seedsBred,
 
+  /// Revivals in a graveyard or at the sacred tree that brought a seed
+  /// back (2026-11-22, 사용자: chapter 7 starts on the first; a failed one
+  /// does not count).
+  potatoesRevived,
+
   /// Times the player did [StoryGoalData.action] (2026-11-16, 사용자:
   /// chapter 1): `plant` (a seed planted), `enter_house`, `leave_house`
   /// (sent by the app), any other name the app sends.

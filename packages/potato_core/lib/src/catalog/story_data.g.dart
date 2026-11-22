@@ -6,30 +6,41 @@ part of 'story_data.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_StoryData _$StoryDataFromJson(
-  Map<String, dynamic> json,
-) => $checkedCreate('_StoryData', json, ($checkedConvert) {
-  $checkKeys(json, allowedKeys: const ['version', 'note', 'locked', 'events']);
-  final val = _StoryData(
-    version: $checkedConvert('version', (v) => (v as num?)?.toInt() ?? 1),
-    note: $checkedConvert('note', (v) => v as String? ?? ''),
-    locked: $checkedConvert(
-      'locked',
-      (v) =>
-          (v as List<dynamic>?)?.map((e) => e as String).toList() ??
-          const <String>[],
-    ),
-    events: $checkedConvert(
-      'events',
-      (v) =>
-          (v as List<dynamic>?)
-              ?.map((e) => StoryEventData.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <StoryEventData>[],
-    ),
-  );
-  return val;
-});
+_StoryData _$StoryDataFromJson(Map<String, dynamic> json) => $checkedCreate(
+  '_StoryData',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const ['version', 'note', 'locked', 'events', 'retired'],
+    );
+    final val = _StoryData(
+      version: $checkedConvert('version', (v) => (v as num?)?.toInt() ?? 1),
+      note: $checkedConvert('note', (v) => v as String? ?? ''),
+      locked: $checkedConvert(
+        'locked',
+        (v) =>
+            (v as List<dynamic>?)?.map((e) => e as String).toList() ??
+            const <String>[],
+      ),
+      events: $checkedConvert(
+        'events',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => StoryEventData.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <StoryEventData>[],
+      ),
+      retired: $checkedConvert(
+        'retired',
+        (v) =>
+            (v as List<dynamic>?)?.map((e) => e as String).toList() ??
+            const <String>[],
+      ),
+    );
+    return val;
+  },
+);
 
 Map<String, dynamic> _$StoryDataToJson(_StoryData instance) =>
     <String, dynamic>{
@@ -37,6 +48,7 @@ Map<String, dynamic> _$StoryDataToJson(_StoryData instance) =>
       'note': instance.note,
       'locked': instance.locked,
       'events': instance.events.map((e) => e.toJson()).toList(),
+      'retired': instance.retired,
     };
 
 _StoryEventData _$StoryEventDataFromJson(

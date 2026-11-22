@@ -33,6 +33,11 @@ abstract class StoryData with _$StoryData {
 
     /// Events in story order.
     @Default(<StoryEventData>[]) List<StoryEventData> events,
+
+    /// Events the story once had and no longer has (2026-11-22, 사용자):
+    /// a save that finished one of them picks the chapters up where its
+    /// runs got to (`FarmSimulation`), then forgets them.
+    @Default(<String>[]) List<String> retired,
   }) = _StoryData;
 
   factory StoryData.fromJson(Map<String, dynamic> json) =>

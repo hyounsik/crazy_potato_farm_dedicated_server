@@ -242,6 +242,54 @@ void main() {
     expect(loaded.mail.last.story, 'two_fields');
   });
 
+  test('a save from before the chapters picks them up where its runs got '
+      'to (2026-11-22)', () {
+    final chapters = sampleCatalogWith((files) {
+      final story = files['story']! as Map<String, dynamic>;
+      story['retired'] = ['old_chapter'];
+      story['locked'] = ['zone:sample_danger', 'pests'];
+      story['events'] = [
+        {
+          'id': 'one',
+          'goals': [
+            {'kind': 'fields', 'count': 9},
+          ],
+          'unlocks': ['pests'],
+        },
+        {
+          'id': 'boss',
+          'goals': [
+            {'kind': 'boss_kills', 'zone': 'sample_zone', 'count': 1},
+          ],
+          'unlocks': ['zone:sample_danger'],
+        },
+        {
+          'id': 'after_boss',
+          'goals': [
+            {'kind': 'fields', 'count': 9},
+          ],
+        },
+      ];
+    });
+    final farm = FarmSimulation.newFarm(chapters, seed: 1);
+    farm.totals.bossKills['sample_zone'] = 1;
+    final json = FarmDocument.of(farm).toJson()
+      ..['story_done'] = {'old_chapter': 3};
+    final loaded = FarmDocument.decode(json).toSimulation(chapters);
+    expect(loaded.storyDone.keys, unorderedEquals(['one', 'boss']));
+    expect(loaded.isUnlocked('pests'), isTrue, reason: 'the one before');
+    expect(loaded.isUnlocked('zone:sample_danger'), isTrue);
+    expect(loaded.takeEvents().whereType<StoryDone>(), isEmpty);
+    // A save on the chapters already stays as it is, and so do events
+    // this build does not know (a newer build's).
+    final fresh = FarmSimulation.newFarm(chapters, seed: 1);
+    fresh.totals.bossKills['sample_zone'] = 1;
+    final again = FarmDocument.decode(
+      FarmDocument.of(fresh).toJson()..['story_done'] = {'newer': 2},
+    ).toSimulation(chapters);
+    expect(again.storyDone, {'newer': 2});
+  });
+
   test('a farm saved before the story keeps everything open', () {
     final json = FarmDocument.of(farm).toJson()
       ..['format_version'] = 5

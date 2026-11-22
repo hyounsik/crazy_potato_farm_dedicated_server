@@ -21,7 +21,10 @@ mixin _$StoryData {
  int get version;/// For people reading the file; the game ignores it.
  String get note;/// Unlock keys closed on a new farm. See [StoryUnlock] for the forms.
  List<String> get locked;/// Events in story order.
- List<StoryEventData> get events;
+ List<StoryEventData> get events;/// Events the story once had and no longer has (2026-11-22, 사용자):
+/// a save that finished one of them picks the chapters up where its
+/// runs got to (`FarmSimulation`), then forgets them.
+ List<String> get retired;
 /// Create a copy of StoryData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -35,20 +38,20 @@ $StoryDataCopyWith<StoryData> get copyWith => _$StoryDataCopyWithImpl<StoryData>
 @override
 bool operator ==(Object other) {
   final _this = this as StoryData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StoryData&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.note, _this.note) || other.note == _this.note)&&const DeepCollectionEquality().equals(other.locked, _this.locked)&&const DeepCollectionEquality().equals(other.events, _this.events));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StoryData&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.note, _this.note) || other.note == _this.note)&&const DeepCollectionEquality().equals(other.locked, _this.locked)&&const DeepCollectionEquality().equals(other.events, _this.events)&&const DeepCollectionEquality().equals(other.retired, _this.retired));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as StoryData;
-  return Object.hash(runtimeType,_this.version,_this.note,const DeepCollectionEquality().hash(_this.locked),const DeepCollectionEquality().hash(_this.events));
+  return Object.hash(runtimeType,_this.version,_this.note,const DeepCollectionEquality().hash(_this.locked),const DeepCollectionEquality().hash(_this.events),const DeepCollectionEquality().hash(_this.retired));
 }
 
 @override
 String toString() {
   final _this = this as StoryData;
-  return 'StoryData(version: ${_this.version}, note: ${_this.note}, locked: ${_this.locked}, events: ${_this.events})';
+  return 'StoryData(version: ${_this.version}, note: ${_this.note}, locked: ${_this.locked}, events: ${_this.events}, retired: ${_this.retired})';
 }
 
 
@@ -59,7 +62,7 @@ abstract mixin class $StoryDataCopyWith<$Res>  {
   factory $StoryDataCopyWith(StoryData value, $Res Function(StoryData) _then) = _$StoryDataCopyWithImpl;
 @useResult
 $Res call({
- int version, String note, List<String> locked, List<StoryEventData> events
+ int version, String note, List<String> locked, List<StoryEventData> events, List<String> retired
 });
 
 
@@ -76,13 +79,14 @@ class _$StoryDataCopyWithImpl<$Res>
 
 /// Create a copy of StoryData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? note = null,Object? locked = null,Object? events = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? note = null,Object? locked = null,Object? events = null,Object? retired = null,}) {
   return _then(StoryData(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String,locked: null == locked ? _self.locked : locked // ignore: cast_nullable_to_non_nullable
 as List<String>,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
-as List<StoryEventData>,
+as List<StoryEventData>,retired: null == retired ? _self.retired : retired // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -167,10 +171,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version,  String note,  List<String> locked,  List<StoryEventData> events)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int version,  String note,  List<String> locked,  List<StoryEventData> events,  List<String> retired)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StoryData() when $default != null:
-return $default(_that.version,_that.note,_that.locked,_that.events);case _:
+return $default(_that.version,_that.note,_that.locked,_that.events,_that.retired);case _:
   return orElse();
 
 }
@@ -188,10 +192,10 @@ return $default(_that.version,_that.note,_that.locked,_that.events);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version,  String note,  List<String> locked,  List<StoryEventData> events)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int version,  String note,  List<String> locked,  List<StoryEventData> events,  List<String> retired)  $default,) {final _that = this;
 switch (_that) {
 case _StoryData():
-return $default(_that.version,_that.note,_that.locked,_that.events);case _:
+return $default(_that.version,_that.note,_that.locked,_that.events,_that.retired);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +212,10 @@ return $default(_that.version,_that.note,_that.locked,_that.events);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version,  String note,  List<String> locked,  List<StoryEventData> events)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int version,  String note,  List<String> locked,  List<StoryEventData> events,  List<String> retired)?  $default,) {final _that = this;
 switch (_that) {
 case _StoryData() when $default != null:
-return $default(_that.version,_that.note,_that.locked,_that.events);case _:
+return $default(_that.version,_that.note,_that.locked,_that.events,_that.retired);case _:
   return null;
 
 }
@@ -223,7 +227,7 @@ return $default(_that.version,_that.note,_that.locked,_that.events);case _:
 
 @JsonSerializable(disallowUnrecognizedKeys: true)
 class _StoryData implements StoryData {
-  const _StoryData({this.version = 1, this.note = '',  List<String> locked = const <String>[],  List<StoryEventData> events = const <StoryEventData>[]}): _locked = locked,_events = events;
+  const _StoryData({this.version = 1, this.note = '',  List<String> locked = const <String>[],  List<StoryEventData> events = const <StoryEventData>[],  List<String> retired = const <String>[]}): _locked = locked,_events = events,_retired = retired;
   factory _StoryData.fromJson(Map<String, dynamic> json) => _$StoryDataFromJson(json);
 
 /// The file's format version (`Catalog` checks it against the one it
@@ -249,6 +253,19 @@ class _StoryData implements StoryData {
   return EqualUnmodifiableListView(_events);
 }
 
+/// Events the story once had and no longer has (2026-11-22, 사용자):
+/// a save that finished one of them picks the chapters up where its
+/// runs got to (`FarmSimulation`), then forgets them.
+ final  List<String> _retired;
+/// Events the story once had and no longer has (2026-11-22, 사용자):
+/// a save that finished one of them picks the chapters up where its
+/// runs got to (`FarmSimulation`), then forgets them.
+@override@JsonKey() List<String> get retired {
+  if (_retired is EqualUnmodifiableListView) return _retired;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_retired);
+}
+
 
 /// Create a copy of StoryData
 /// with the given fields replaced by the non-null parameter values.
@@ -263,18 +280,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StoryData&&(identical(other.version, version) || other.version == version)&&(identical(other.note, note) || other.note == note)&&const DeepCollectionEquality().equals(other.locked, _locked)&&const DeepCollectionEquality().equals(other.events, _events));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StoryData&&(identical(other.version, version) || other.version == version)&&(identical(other.note, note) || other.note == note)&&const DeepCollectionEquality().equals(other.locked, _locked)&&const DeepCollectionEquality().equals(other.events, _events)&&const DeepCollectionEquality().equals(other.retired, _retired));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,version,note,const DeepCollectionEquality().hash(_locked),const DeepCollectionEquality().hash(_events));
+    return Object.hash(runtimeType,version,note,const DeepCollectionEquality().hash(_locked),const DeepCollectionEquality().hash(_events),const DeepCollectionEquality().hash(_retired));
 }
 
 @override
 String toString() {
-    return 'StoryData(version: $version, note: $note, locked: $locked, events: $events)';
+    return 'StoryData(version: $version, note: $note, locked: $locked, events: $events, retired: $retired)';
 }
 
 
@@ -285,7 +302,7 @@ abstract mixin class _$StoryDataCopyWith<$Res> implements $StoryDataCopyWith<$Re
   factory _$StoryDataCopyWith(_StoryData value, $Res Function(_StoryData) _then) = __$StoryDataCopyWithImpl;
 @override @useResult
 $Res call({
- int version, String note, List<String> locked, List<StoryEventData> events
+ int version, String note, List<String> locked, List<StoryEventData> events, List<String> retired
 });
 
 
@@ -302,13 +319,14 @@ class __$StoryDataCopyWithImpl<$Res>
 
 /// Create a copy of StoryData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? note = null,Object? locked = null,Object? events = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? note = null,Object? locked = null,Object? events = null,Object? retired = null,}) {
   return _then(_StoryData(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String,locked: null == locked ? _self._locked : locked // ignore: cast_nullable_to_non_nullable
 as List<String>,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
-as List<StoryEventData>,
+as List<StoryEventData>,retired: null == retired ? _self._retired : retired // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

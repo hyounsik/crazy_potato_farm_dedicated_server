@@ -108,6 +108,7 @@ final class FarmSimulation {
     }
     _graves.forEach(_adopt);
     _settleBuildings();
+    _catchUpOldStory();
     _unlockDone();
     // Seeds from old saves with nowhere left to wait (compost yards).
     returnedSeeds.forEach(_gainSeed);
@@ -2985,6 +2986,47 @@ final class FarmSimulation {
           after: event.after ?? [if (index > 0) events[index - 1].id],
         ),
     ];
+  }
+
+  /// A save from before the chapters (2026-11-16) holds story events the
+  /// story no longer has ([StoryData.retired]). It picks the chapters up
+  /// where its runs got to (2026-11-22, 사용자): each event whose goals are
+  /// all runs that left a record (a zone's boss kills or escapes) and hold
+  /// counts as done with every event before it, quietly (no scenes); the
+  /// rest of the story goes on as usual. The retired events are dropped so
+  /// this happens once. Events this build does not know and did not retire
+  /// (a newer build's) stay as they are.
+  void _catchUpOldStory() {
+    final retired = catalog.story.retired.toSet();
+    final old = [
+      for (final id in _storyDone.keys)
+        if (retired.contains(id)) id,
+    ];
+    if (old.isEmpty) return;
+    old.forEach(_storyDone.remove);
+    if (storySkipped) return;
+    final events = {for (final e in _storyEvents()) e.data.id: e};
+    final reached = <String>{};
+    void reach(String id) {
+      if (!reached.add(id)) return;
+      events[id]?.after.forEach(reach);
+    }
+
+    for (final (:data, after: _) in events.values) {
+      final goals = data.goals;
+      if (goals.isEmpty) continue;
+      final onRecord = goals.every(
+        (g) =>
+            g.zone != null &&
+            (g.kind == StoryGoalKind.bossKills ||
+                g.kind == StoryGoalKind.escapes) &&
+            storyGoalCount(g) >= g.count,
+      );
+      if (onRecord) reach(data.id);
+    }
+    for (final id in reached) {
+      _storyDone.putIfAbsent(id, () => _tick);
+    }
   }
 
   void _unlockDone() {

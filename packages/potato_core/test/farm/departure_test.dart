@@ -416,13 +416,44 @@ void main() {
     expect(companionsFor(farm, [id, 999]).single.potatoId, id);
   });
 
+  test('a story map played once with a boss stays open until the boss '
+      'falls (2026-11-23)', () {
+    final once = sampleCatalogWith((files) {
+      final zones = (files['zones']! as Map<String, dynamic>)['zones']!;
+      for (final zone in zones as List<Object?>) {
+        final z = zone! as Map<String, dynamic>;
+        if (z['id'] == 'sample_zone') z['once'] = true;
+      }
+    });
+    final farm = FarmSimulation.newFarm(once, seed: 1);
+    // Got out without the boss: open, to try again.
+    farm.apply(
+      const FarmCommand.returnHome(food: 0, zone: 'sample_zone', score: 1),
+    );
+    expect(farm.zoneOpen('sample_zone'), isTrue);
+
+    farm.apply(
+      const FarmCommand.returnHome(
+        food: 0,
+        zone: 'sample_zone',
+        score: 1,
+        bossKilledIn: 'sample_zone',
+      ),
+    );
+    expect(farm.zoneDone('sample_zone'), isTrue);
+    expect(farm.zoneOpen('sample_zone'), isFalse);
+  });
+
   test('a story map played once closes after a run gets out of it, not '
       'before (2026-11-14)', () {
     final once = sampleCatalogWith((files) {
       final zones = (files['zones']! as Map<String, dynamic>)['zones']!;
       for (final zone in zones as List<Object?>) {
         final z = zone! as Map<String, dynamic>;
-        if (z['id'] == 'sample_zone') z['once'] = true;
+        if (z['id'] == 'sample_zone') {
+          z['once'] = true;
+          z.remove('boss');
+        }
       }
     });
     final farm = FarmSimulation.newFarm(once, seed: 1);

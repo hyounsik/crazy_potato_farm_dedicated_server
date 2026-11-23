@@ -466,8 +466,14 @@ final class FarmSimulation {
 
   /// Whether [zone] is a story map played once ([ZoneData.once]) that a run
   /// of this farm already got out of (2026-11-14, 사용자): it stays shut.
-  bool zoneDone(String zone) =>
-      (catalog.zones[zone]?.once ?? false) && (totals.escapes[zone] ?? 0) > 0;
+  /// One with a boss stays open until its boss falls, however the runs
+  /// before ended (2026-11-19, 사용자: the rabbit's nest, chapter 9).
+  bool zoneDone(String zone) {
+    final data = catalog.zones[zone];
+    if (data == null || !data.once) return false;
+    if (data.boss != null) return (totals.bossKills[zone] ?? 0) > 0;
+    return (totals.escapes[zone] ?? 0) > 0;
+  }
 
   /// The story events that may happen now, in story order: not done, and
   /// every event before them done.

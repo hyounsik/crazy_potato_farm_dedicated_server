@@ -218,6 +218,11 @@ final class RaidEnemy extends RaidBody {
     this.holdLeft = 0,
     this.swingLeft = 0,
     this.swingAt = Vec2.zero,
+    this.chargeSpin = false,
+    this.jumpChainLeft = 0,
+    this.spiralLeft = 0,
+    this.spiralPuffIn = 0,
+    this.summoner,
   }) : wanderGoal = wanderGoal ?? home,
        chargeHits = chargeHits ?? {},
        cooldowns = cooldowns ?? {};
@@ -289,6 +294,11 @@ final class RaidEnemy extends RaidBody {
         final List<Object?> at => Vec2.fromJson(at),
         _ => Vec2.zero,
       },
+      chargeSpin: json['charge_spin'] as bool? ?? false,
+      jumpChainLeft: json['jump_chain_left'] as int? ?? 0,
+      spiralLeft: number('spiral_left'),
+      spiralPuffIn: number('spiral_puff_in'),
+      summoner: json['summoner'] as int?,
     );
   }
 
@@ -359,7 +369,24 @@ final class RaidEnemy extends RaidBody {
   double swingLeft;
   Vec2 swingAt;
 
+  /// The charge shown or running is a spinning one, arms out (2026-12-07,
+  /// 사용자): it hits a band as wide as [BossSpinChargeData.width].
+  bool chargeSpin;
+
+  /// Jumps still to come in a row after this one (2026-12-07, 사용자).
+  int jumpChainLeft;
+
+  /// Spinning and letting out a spiral of gas (2026-12-07, 사용자): time
+  /// left, and to the next puffs.
+  double spiralLeft;
+  double spiralPuffIn;
+
+  /// The boss that shook this one out (2026-12-07, 사용자); null for the
+  /// map's own. It leaves no loot.
+  int? summoner;
+
   bool get isWindingUp => windupLeft > 0;
+  bool get isSpiralling => spiralLeft > 0;
 
   bool get isJumping => jumpLeft > 0;
   bool get isBurrowed => burrowLeft > 0;
@@ -370,7 +397,12 @@ final class RaidEnemy extends RaidBody {
 
   /// Doing one of its patterns: one runs at a time.
   bool get isBusy =>
-      isTelegraphing || isCharging || isHidden || isWindingUp || holdLeft > 0;
+      isTelegraphing ||
+      isCharging ||
+      isHidden ||
+      isWindingUp ||
+      isSpiralling ||
+      holdLeft > 0;
 
   /// Whether the face is the attacking one now.
   bool get isAttacking => isBusy || poseLeft > 0;
@@ -421,6 +453,13 @@ final class RaidEnemy extends RaidBody {
       'swing_left': swingLeft,
       'swing_at': swingAt.toJson(),
     },
+    if (chargeSpin) 'charge_spin': true,
+    if (jumpChainLeft > 0) 'jump_chain_left': jumpChainLeft,
+    if (isSpiralling) ...{
+      'spiral_left': spiralLeft,
+      'spiral_puff_in': spiralPuffIn,
+    },
+    if (summoner != null) 'summoner': summoner,
   };
 
   /// What a guest's screen draws (2026-10-28, a lighter snapshot): where
@@ -461,6 +500,9 @@ final class RaidEnemy extends RaidBody {
         'swing_left': r(swingLeft),
         'swing_at': v(swingAt),
       },
+      if (chargeSpin && (telegraphLeft > 0 || chargeLeft > 0))
+        'charge_spin': true,
+      if (isSpiralling) 'spiral_left': r(spiralLeft),
     };
   }
 }

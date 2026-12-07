@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:convert';
 
 import 'package:potato_core/potato_core.dart';
@@ -145,12 +146,30 @@ void main() {
             'charge_distance': 1,
             'charge_damage': 5,
             'charge_chain': {'every_seconds': 100, 'count': 3},
+            'spin_charge': {'every_seconds': 100, 'count': 2, 'width': 3},
             'jump': {
               'every_seconds': 100,
               'air_seconds': 2,
               'lock_seconds': 0.7,
               'radius': 1,
               'damage': 20,
+            },
+            'spiral': {
+              'every_seconds': 100,
+              'seconds': 1,
+              'arms': 3,
+              'turns_per_second': 0.5,
+              'out_speed': 2,
+              'puff_every_seconds': 0.25,
+              'puff_radius': 0.5,
+              'puff_seconds': 2,
+              'damage_per_second': 4,
+            },
+            'summon': {
+              'every_seconds': 100,
+              'enemy': 'biter',
+              'count': 4,
+              'max_alive': 6,
             },
             'burrow': {
               'every_seconds': 100,
@@ -2300,6 +2319,154 @@ void main() {
       );
       expect(jsonEncode(restored.toJson()), jsonEncode(run.toJson()));
       expect(restored.clouds, hasLength(1));
+    });
+  });
+
+  group('boss rework (2026-12-07)', () {
+    (RaidSimulation, RaidEnemy) facing(String pattern) {
+      final run = RaidSimulation.start(
+        catalog: catalog,
+        zone: 'zone_boss_open',
+        seed: 1,
+        food: 100,
+      );
+      run.player
+        ..weapon = 'blank'
+        ..position = const Vec2(12.5, 12.5);
+      final boss = run.boss!;
+      for (final key in boss.cooldowns.keys) {
+        boss.cooldowns[key] = key == pattern ? 0 : 100;
+      }
+      return (run, boss);
+    }
+
+    void runFor(RaidSimulation run, double seconds) {
+      final steps = (seconds / run.stepSeconds).round();
+      for (var i = 0; i < steps && run.outcome == null; i++) {
+        run.step();
+      }
+    }
+
+    test('a spinning charge twice, hitting as wide as its arms', () {
+      final (run, boss) = facing('spin');
+      run.player.position = boss.position + const Vec2(2, 0);
+      run.step();
+      expect(boss.isTelegraphing, isTrue);
+      expect(boss.chargeSpin, isTrue);
+      expect(boss.chargeChainLeft, 1);
+      // Off to the side of its path, but inside the arms' band.
+      run.player.position = boss.position + const Vec2(0.6, 1.4);
+      final hp = run.player.hp;
+      runFor(run, 0.75);
+      expect(run.player.hp, lessThan(hp), reason: 'swept by the arms');
+      expect(boss.isTelegraphing, isTrue, reason: 'the second warning');
+      expect(boss.chargeChainLeft, 0);
+      runFor(run, 0.75);
+      expect(boss.isTelegraphing || boss.isCharging, isFalse);
+      expect(boss.chargeSpin, isFalse);
+    });
+
+    test('a plain charge only hits what its body runs into', () {
+      final (run, boss) = facing('chain');
+      run.player.position = boss.position + const Vec2(2, 0);
+      run.step();
+      expect(boss.chargeSpin, isFalse);
+      run.player.position = boss.position + const Vec2(0.6, 1.4);
+      final hp = run.player.hp;
+      runFor(run, 0.5 + 1 / 6);
+      expect(run.player.hp, hp);
+    });
+
+    test('jumps in a row: up again from each landing', () {
+      final run = RaidSimulation.start(
+        catalog: catalog,
+        zone: 'zone_boss_open',
+        seed: 1,
+        food: 100,
+      );
+      run.player
+        ..weapon = 'blank'
+        ..position = const Vec2(12.5, 12.5);
+      final boss = run.boss!;
+      for (final key in boss.cooldowns.keys) {
+        boss.cooldowns[key] = 100;
+      }
+      boss
+        ..jumpLeft = 2
+        ..jumpAt = boss.position
+        ..jumpChainLeft = 1;
+      runFor(run, 2.05);
+      expect(boss.isJumping, isTrue, reason: 'the second jump');
+      expect(boss.jumpChainLeft, 0);
+      runFor(run, 2.05);
+      expect(boss.isJumping, isFalse);
+      expect(boss.cooldowns['gap'], greaterThan(0));
+    });
+
+    test('a spiral of gas: puffs further out and further round', () {
+      final (run, boss) = facing('spiral');
+      run
+        ..step()
+        ..step();
+      expect(boss.isSpiralling, isTrue);
+      expect(boss.isAttacking, isTrue);
+      final first = run.clouds.length;
+      expect(first, 3, reason: 'a puff per arm at once');
+      final spot = boss.position;
+      while (boss.isSpiralling) {
+        run.step();
+      }
+      expect(boss.position, spot, reason: 'it spins in place');
+      final far = run.clouds
+          .map((c) => c.position.distanceTo(spot))
+          .reduce(math.max);
+      expect(far, greaterThan(2));
+      expect(boss.cooldowns['gap'], greaterThan(0));
+    });
+
+    test('shaking out little ones: after a shudder, all round, for its '
+        'target, no more than it may keep, leaving no loot', () {
+      final (run, boss) = facing('summon');
+      final before = run.enemies.length;
+      run.step();
+      expect(boss.isWindingUp, isTrue);
+      expect(boss.windupCloud, RaidSimulation.summonWindup);
+      runFor(run, 1.05);
+      final little = run.enemies.where((e) => e.summoner == boss.id).toList();
+      expect(little, hasLength(4));
+      expect(run.enemies.length, before + 4);
+      for (final one in little) {
+        expect(one.target, run.player.id);
+      }
+      // Two more fit under the cap of six.
+      boss.cooldowns['summon'] = 0;
+      boss.cooldowns['gap'] = 0;
+      run.step();
+      runFor(run, 1.05);
+      expect(run.enemies.where((e) => e.summoner == boss.id), hasLength(6));
+      // At the cap it does not try.
+      boss.cooldowns['summon'] = 0;
+      boss.cooldowns['gap'] = 0;
+      run.step();
+      expect(boss.isWindingUp, isFalse);
+      // Its little ones leave nothing.
+      final piles = run.piles.length;
+      final floor = run.floorItems.length;
+      for (final one in little) {
+        one.hp = 0;
+      }
+      run.step();
+      expect(run.piles.length, piles);
+      expect(run.floorItems.length, floor);
+      // And they come back from a save.
+      final restored = RaidSimulation.fromJson(
+        jsonDecode(jsonEncode(run.toJson())) as Map<String, dynamic>,
+        catalog,
+      );
+      expect(
+        restored.enemies.where((e) => e.summoner == boss.id),
+        hasLength(2),
+      );
     });
   });
 

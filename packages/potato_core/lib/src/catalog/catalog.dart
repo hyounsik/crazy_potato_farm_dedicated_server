@@ -1045,6 +1045,36 @@ final class Catalog {
         check.positive('$at.charge_chain.count', chain.count);
         check.positiveNumber('$at.charge_distance', boss.chargeDistance);
       }
+      if (boss.spinCharge case final spin?) {
+        check.positiveNumber(
+          '$at.spin_charge.every_seconds',
+          spin.everySeconds,
+        );
+        check.positive('$at.spin_charge.count', spin.count);
+        check.positiveNumber('$at.spin_charge.width', spin.width);
+        check.positiveNumber('$at.charge_speed', boss.chargeSpeed);
+        check.positiveNumber('$at.charge_distance', boss.chargeDistance);
+      }
+      if (boss.jump case final jump?) {
+        check.positive('$at.jump.count', jump.count);
+      }
+      if (boss.spiral case final spiral?) {
+        final c = '$at.spiral';
+        check.positiveNumber('$c.every_seconds', spiral.everySeconds);
+        check.positiveNumber('$c.seconds', spiral.seconds);
+        check.positive('$c.arms', spiral.arms);
+        check.atLeastNumber('$c.turns_per_second', spiral.turnsPerSecond, 0);
+        check.atLeastNumber('$c.out_speed', spiral.outSpeed, 0);
+        check.positiveNumber('$c.puff_every_seconds', spiral.puffEverySeconds);
+        check.positiveNumber('$c.puff_radius', spiral.puffRadius);
+        check.positiveNumber('$c.puff_seconds', spiral.puffSeconds);
+        check.atLeastNumber('$c.damage_per_second', spiral.damagePerSecond, 0);
+      }
+      if (boss.summon case final summon?) {
+        check.positiveNumber('$at.summon.every_seconds', summon.everySeconds);
+        check.positive('$at.summon.count', summon.count);
+        check.positive('$at.summon.max_alive', summon.maxAlive);
+      }
       for (final (i, cloud) in boss.clouds.indexed) {
         final c = '$at.clouds[$i]';
         check.positiveNumber('$c.every_seconds', cloud.everySeconds);
@@ -1583,6 +1613,28 @@ final class Catalog {
         if (!lootTables.containsKey(table)) {
           missing('zones', '$at.$path', 'loot table', table);
         }
+      }
+    }
+    // What a boss shakes out must be an enemy, and not a boss.
+    for (final enemy in enemies.values) {
+      final summon = enemy.boss?.summon;
+      if (summon == null) continue;
+      final little = enemies[summon.enemy];
+      if (little == null) {
+        missing(
+          'enemies',
+          '${enemy.id}.boss.summon.enemy',
+          'enemy',
+          summon.enemy,
+        );
+      } else if (little.boss != null) {
+        issues.add(
+          CatalogIssue(
+            'enemies',
+            '${enemy.id}.boss.summon.enemy',
+            '"${summon.enemy}" is a boss',
+          ),
+        );
       }
     }
     for (final zone in zones.values) {

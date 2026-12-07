@@ -4755,7 +4755,7 @@ as double,
 /// @nodoc
 mixin _$BossData {
 
- double get chargeEverySeconds; double get chargeTelegraphSeconds; double get chargeSpeed; double get chargeDistance; double get chargeDamage; double get sprayEverySeconds; int get sprayBullets; double get sprayDamage; double get spraySpeed; double get sprayRange; BossChargeChainData? get chargeChain; BossJumpData? get jump; BossBurrowData? get burrow; List<BossCloudData> get clouds; List<BossShotData> get shots;
+ double get chargeEverySeconds; double get chargeTelegraphSeconds; double get chargeSpeed; double get chargeDistance; double get chargeDamage; double get sprayEverySeconds; int get sprayBullets; double get sprayDamage; double get spraySpeed; double get sprayRange; BossChargeChainData? get chargeChain; BossSpinChargeData? get spinCharge; BossJumpData? get jump; BossBurrowData? get burrow; List<BossCloudData> get clouds; List<BossShotData> get shots; BossSpiralData? get spiral; BossSummonData? get summon;
 /// Create a copy of BossData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4769,20 +4769,20 @@ $BossDataCopyWith<BossData> get copyWith => _$BossDataCopyWithImpl<BossData>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as BossData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossData&&(identical(other.chargeEverySeconds, _this.chargeEverySeconds) || other.chargeEverySeconds == _this.chargeEverySeconds)&&(identical(other.chargeTelegraphSeconds, _this.chargeTelegraphSeconds) || other.chargeTelegraphSeconds == _this.chargeTelegraphSeconds)&&(identical(other.chargeSpeed, _this.chargeSpeed) || other.chargeSpeed == _this.chargeSpeed)&&(identical(other.chargeDistance, _this.chargeDistance) || other.chargeDistance == _this.chargeDistance)&&(identical(other.chargeDamage, _this.chargeDamage) || other.chargeDamage == _this.chargeDamage)&&(identical(other.sprayEverySeconds, _this.sprayEverySeconds) || other.sprayEverySeconds == _this.sprayEverySeconds)&&(identical(other.sprayBullets, _this.sprayBullets) || other.sprayBullets == _this.sprayBullets)&&(identical(other.sprayDamage, _this.sprayDamage) || other.sprayDamage == _this.sprayDamage)&&(identical(other.spraySpeed, _this.spraySpeed) || other.spraySpeed == _this.spraySpeed)&&(identical(other.sprayRange, _this.sprayRange) || other.sprayRange == _this.sprayRange)&&(identical(other.chargeChain, _this.chargeChain) || other.chargeChain == _this.chargeChain)&&(identical(other.jump, _this.jump) || other.jump == _this.jump)&&(identical(other.burrow, _this.burrow) || other.burrow == _this.burrow)&&const DeepCollectionEquality().equals(other.clouds, _this.clouds)&&const DeepCollectionEquality().equals(other.shots, _this.shots));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossData&&(identical(other.chargeEverySeconds, _this.chargeEverySeconds) || other.chargeEverySeconds == _this.chargeEverySeconds)&&(identical(other.chargeTelegraphSeconds, _this.chargeTelegraphSeconds) || other.chargeTelegraphSeconds == _this.chargeTelegraphSeconds)&&(identical(other.chargeSpeed, _this.chargeSpeed) || other.chargeSpeed == _this.chargeSpeed)&&(identical(other.chargeDistance, _this.chargeDistance) || other.chargeDistance == _this.chargeDistance)&&(identical(other.chargeDamage, _this.chargeDamage) || other.chargeDamage == _this.chargeDamage)&&(identical(other.sprayEverySeconds, _this.sprayEverySeconds) || other.sprayEverySeconds == _this.sprayEverySeconds)&&(identical(other.sprayBullets, _this.sprayBullets) || other.sprayBullets == _this.sprayBullets)&&(identical(other.sprayDamage, _this.sprayDamage) || other.sprayDamage == _this.sprayDamage)&&(identical(other.spraySpeed, _this.spraySpeed) || other.spraySpeed == _this.spraySpeed)&&(identical(other.sprayRange, _this.sprayRange) || other.sprayRange == _this.sprayRange)&&(identical(other.chargeChain, _this.chargeChain) || other.chargeChain == _this.chargeChain)&&(identical(other.spinCharge, _this.spinCharge) || other.spinCharge == _this.spinCharge)&&(identical(other.jump, _this.jump) || other.jump == _this.jump)&&(identical(other.burrow, _this.burrow) || other.burrow == _this.burrow)&&const DeepCollectionEquality().equals(other.clouds, _this.clouds)&&const DeepCollectionEquality().equals(other.shots, _this.shots)&&(identical(other.spiral, _this.spiral) || other.spiral == _this.spiral)&&(identical(other.summon, _this.summon) || other.summon == _this.summon));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BossData;
-  return Object.hash(runtimeType,_this.chargeEverySeconds,_this.chargeTelegraphSeconds,_this.chargeSpeed,_this.chargeDistance,_this.chargeDamage,_this.sprayEverySeconds,_this.sprayBullets,_this.sprayDamage,_this.spraySpeed,_this.sprayRange,_this.chargeChain,_this.jump,_this.burrow,const DeepCollectionEquality().hash(_this.clouds),const DeepCollectionEquality().hash(_this.shots));
+  return Object.hash(runtimeType,_this.chargeEverySeconds,_this.chargeTelegraphSeconds,_this.chargeSpeed,_this.chargeDistance,_this.chargeDamage,_this.sprayEverySeconds,_this.sprayBullets,_this.sprayDamage,_this.spraySpeed,_this.sprayRange,_this.chargeChain,_this.spinCharge,_this.jump,_this.burrow,const DeepCollectionEquality().hash(_this.clouds),const DeepCollectionEquality().hash(_this.shots),_this.spiral,_this.summon);
 }
 
 @override
 String toString() {
   final _this = this as BossData;
-  return 'BossData(chargeEverySeconds: ${_this.chargeEverySeconds}, chargeTelegraphSeconds: ${_this.chargeTelegraphSeconds}, chargeSpeed: ${_this.chargeSpeed}, chargeDistance: ${_this.chargeDistance}, chargeDamage: ${_this.chargeDamage}, sprayEverySeconds: ${_this.sprayEverySeconds}, sprayBullets: ${_this.sprayBullets}, sprayDamage: ${_this.sprayDamage}, spraySpeed: ${_this.spraySpeed}, sprayRange: ${_this.sprayRange}, chargeChain: ${_this.chargeChain}, jump: ${_this.jump}, burrow: ${_this.burrow}, clouds: ${_this.clouds}, shots: ${_this.shots})';
+  return 'BossData(chargeEverySeconds: ${_this.chargeEverySeconds}, chargeTelegraphSeconds: ${_this.chargeTelegraphSeconds}, chargeSpeed: ${_this.chargeSpeed}, chargeDistance: ${_this.chargeDistance}, chargeDamage: ${_this.chargeDamage}, sprayEverySeconds: ${_this.sprayEverySeconds}, sprayBullets: ${_this.sprayBullets}, sprayDamage: ${_this.sprayDamage}, spraySpeed: ${_this.spraySpeed}, sprayRange: ${_this.sprayRange}, chargeChain: ${_this.chargeChain}, spinCharge: ${_this.spinCharge}, jump: ${_this.jump}, burrow: ${_this.burrow}, clouds: ${_this.clouds}, shots: ${_this.shots}, spiral: ${_this.spiral}, summon: ${_this.summon})';
 }
 
 
@@ -4793,11 +4793,11 @@ abstract mixin class $BossDataCopyWith<$Res>  {
   factory $BossDataCopyWith(BossData value, $Res Function(BossData) _then) = _$BossDataCopyWithImpl;
 @useResult
 $Res call({
- double chargeEverySeconds, double chargeTelegraphSeconds, double chargeSpeed, double chargeDistance, double chargeDamage, double sprayEverySeconds, int sprayBullets, double sprayDamage, double spraySpeed, double sprayRange, BossChargeChainData? chargeChain, BossJumpData? jump, BossBurrowData? burrow, List<BossCloudData> clouds, List<BossShotData> shots
+ double chargeEverySeconds, double chargeTelegraphSeconds, double chargeSpeed, double chargeDistance, double chargeDamage, double sprayEverySeconds, int sprayBullets, double sprayDamage, double spraySpeed, double sprayRange, BossChargeChainData? chargeChain, BossSpinChargeData? spinCharge, BossJumpData? jump, BossBurrowData? burrow, List<BossCloudData> clouds, List<BossShotData> shots, BossSpiralData? spiral, BossSummonData? summon
 });
 
 
-$BossChargeChainDataCopyWith<$Res>? get chargeChain;$BossJumpDataCopyWith<$Res>? get jump;$BossBurrowDataCopyWith<$Res>? get burrow;
+$BossChargeChainDataCopyWith<$Res>? get chargeChain;$BossSpinChargeDataCopyWith<$Res>? get spinCharge;$BossJumpDataCopyWith<$Res>? get jump;$BossBurrowDataCopyWith<$Res>? get burrow;$BossSpiralDataCopyWith<$Res>? get spiral;$BossSummonDataCopyWith<$Res>? get summon;
 
 }
 /// @nodoc
@@ -4810,7 +4810,7 @@ class _$BossDataCopyWithImpl<$Res>
 
 /// Create a copy of BossData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? chargeEverySeconds = null,Object? chargeTelegraphSeconds = null,Object? chargeSpeed = null,Object? chargeDistance = null,Object? chargeDamage = null,Object? sprayEverySeconds = null,Object? sprayBullets = null,Object? sprayDamage = null,Object? spraySpeed = null,Object? sprayRange = null,Object? chargeChain = freezed,Object? jump = freezed,Object? burrow = freezed,Object? clouds = null,Object? shots = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? chargeEverySeconds = null,Object? chargeTelegraphSeconds = null,Object? chargeSpeed = null,Object? chargeDistance = null,Object? chargeDamage = null,Object? sprayEverySeconds = null,Object? sprayBullets = null,Object? sprayDamage = null,Object? spraySpeed = null,Object? sprayRange = null,Object? chargeChain = freezed,Object? spinCharge = freezed,Object? jump = freezed,Object? burrow = freezed,Object? clouds = null,Object? shots = null,Object? spiral = freezed,Object? summon = freezed,}) {
   return _then(BossData(
 chargeEverySeconds: null == chargeEverySeconds ? _self.chargeEverySeconds : chargeEverySeconds // ignore: cast_nullable_to_non_nullable
 as double,chargeTelegraphSeconds: null == chargeTelegraphSeconds ? _self.chargeTelegraphSeconds : chargeTelegraphSeconds // ignore: cast_nullable_to_non_nullable
@@ -4823,11 +4823,14 @@ as int,sprayDamage: null == sprayDamage ? _self.sprayDamage : sprayDamage // ign
 as double,spraySpeed: null == spraySpeed ? _self.spraySpeed : spraySpeed // ignore: cast_nullable_to_non_nullable
 as double,sprayRange: null == sprayRange ? _self.sprayRange : sprayRange // ignore: cast_nullable_to_non_nullable
 as double,chargeChain: freezed == chargeChain ? _self.chargeChain : chargeChain // ignore: cast_nullable_to_non_nullable
-as BossChargeChainData?,jump: freezed == jump ? _self.jump : jump // ignore: cast_nullable_to_non_nullable
+as BossChargeChainData?,spinCharge: freezed == spinCharge ? _self.spinCharge : spinCharge // ignore: cast_nullable_to_non_nullable
+as BossSpinChargeData?,jump: freezed == jump ? _self.jump : jump // ignore: cast_nullable_to_non_nullable
 as BossJumpData?,burrow: freezed == burrow ? _self.burrow : burrow // ignore: cast_nullable_to_non_nullable
 as BossBurrowData?,clouds: null == clouds ? _self.clouds : clouds // ignore: cast_nullable_to_non_nullable
 as List<BossCloudData>,shots: null == shots ? _self.shots : shots // ignore: cast_nullable_to_non_nullable
-as List<BossShotData>,
+as List<BossShotData>,spiral: freezed == spiral ? _self.spiral : spiral // ignore: cast_nullable_to_non_nullable
+as BossSpiralData?,summon: freezed == summon ? _self.summon : summon // ignore: cast_nullable_to_non_nullable
+as BossSummonData?,
   ));
 }
 /// Create a copy of BossData
@@ -4841,6 +4844,18 @@ $BossChargeChainDataCopyWith<$Res>? get chargeChain {
 
   return $BossChargeChainDataCopyWith<$Res>(_self.chargeChain!, (value) {
     return _then(_self.copyWith(chargeChain: value));
+  });
+}/// Create a copy of BossData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BossSpinChargeDataCopyWith<$Res>? get spinCharge {
+    if (_self.spinCharge == null) {
+    return null;
+  }
+
+  return $BossSpinChargeDataCopyWith<$Res>(_self.spinCharge!, (value) {
+    return _then(_self.copyWith(spinCharge: value));
   });
 }/// Create a copy of BossData
 /// with the given fields replaced by the non-null parameter values.
@@ -4865,6 +4880,30 @@ $BossBurrowDataCopyWith<$Res>? get burrow {
 
   return $BossBurrowDataCopyWith<$Res>(_self.burrow!, (value) {
     return _then(_self.copyWith(burrow: value));
+  });
+}/// Create a copy of BossData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BossSpiralDataCopyWith<$Res>? get spiral {
+    if (_self.spiral == null) {
+    return null;
+  }
+
+  return $BossSpiralDataCopyWith<$Res>(_self.spiral!, (value) {
+    return _then(_self.copyWith(spiral: value));
+  });
+}/// Create a copy of BossData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BossSummonDataCopyWith<$Res>? get summon {
+    if (_self.summon == null) {
+    return null;
+  }
+
+  return $BossSummonDataCopyWith<$Res>(_self.summon!, (value) {
+    return _then(_self.copyWith(summon: value));
   });
 }
 }
@@ -4948,10 +4987,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double chargeEverySeconds,  double chargeTelegraphSeconds,  double chargeSpeed,  double chargeDistance,  double chargeDamage,  double sprayEverySeconds,  int sprayBullets,  double sprayDamage,  double spraySpeed,  double sprayRange,  BossChargeChainData? chargeChain,  BossJumpData? jump,  BossBurrowData? burrow,  List<BossCloudData> clouds,  List<BossShotData> shots)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double chargeEverySeconds,  double chargeTelegraphSeconds,  double chargeSpeed,  double chargeDistance,  double chargeDamage,  double sprayEverySeconds,  int sprayBullets,  double sprayDamage,  double spraySpeed,  double sprayRange,  BossChargeChainData? chargeChain,  BossSpinChargeData? spinCharge,  BossJumpData? jump,  BossBurrowData? burrow,  List<BossCloudData> clouds,  List<BossShotData> shots,  BossSpiralData? spiral,  BossSummonData? summon)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BossData() when $default != null:
-return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.chargeSpeed,_that.chargeDistance,_that.chargeDamage,_that.sprayEverySeconds,_that.sprayBullets,_that.sprayDamage,_that.spraySpeed,_that.sprayRange,_that.chargeChain,_that.jump,_that.burrow,_that.clouds,_that.shots);case _:
+return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.chargeSpeed,_that.chargeDistance,_that.chargeDamage,_that.sprayEverySeconds,_that.sprayBullets,_that.sprayDamage,_that.spraySpeed,_that.sprayRange,_that.chargeChain,_that.spinCharge,_that.jump,_that.burrow,_that.clouds,_that.shots,_that.spiral,_that.summon);case _:
   return orElse();
 
 }
@@ -4969,10 +5008,10 @@ return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.char
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double chargeEverySeconds,  double chargeTelegraphSeconds,  double chargeSpeed,  double chargeDistance,  double chargeDamage,  double sprayEverySeconds,  int sprayBullets,  double sprayDamage,  double spraySpeed,  double sprayRange,  BossChargeChainData? chargeChain,  BossJumpData? jump,  BossBurrowData? burrow,  List<BossCloudData> clouds,  List<BossShotData> shots)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double chargeEverySeconds,  double chargeTelegraphSeconds,  double chargeSpeed,  double chargeDistance,  double chargeDamage,  double sprayEverySeconds,  int sprayBullets,  double sprayDamage,  double spraySpeed,  double sprayRange,  BossChargeChainData? chargeChain,  BossSpinChargeData? spinCharge,  BossJumpData? jump,  BossBurrowData? burrow,  List<BossCloudData> clouds,  List<BossShotData> shots,  BossSpiralData? spiral,  BossSummonData? summon)  $default,) {final _that = this;
 switch (_that) {
 case _BossData():
-return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.chargeSpeed,_that.chargeDistance,_that.chargeDamage,_that.sprayEverySeconds,_that.sprayBullets,_that.sprayDamage,_that.spraySpeed,_that.sprayRange,_that.chargeChain,_that.jump,_that.burrow,_that.clouds,_that.shots);case _:
+return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.chargeSpeed,_that.chargeDistance,_that.chargeDamage,_that.sprayEverySeconds,_that.sprayBullets,_that.sprayDamage,_that.spraySpeed,_that.sprayRange,_that.chargeChain,_that.spinCharge,_that.jump,_that.burrow,_that.clouds,_that.shots,_that.spiral,_that.summon);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -4989,10 +5028,10 @@ return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.char
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double chargeEverySeconds,  double chargeTelegraphSeconds,  double chargeSpeed,  double chargeDistance,  double chargeDamage,  double sprayEverySeconds,  int sprayBullets,  double sprayDamage,  double spraySpeed,  double sprayRange,  BossChargeChainData? chargeChain,  BossJumpData? jump,  BossBurrowData? burrow,  List<BossCloudData> clouds,  List<BossShotData> shots)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double chargeEverySeconds,  double chargeTelegraphSeconds,  double chargeSpeed,  double chargeDistance,  double chargeDamage,  double sprayEverySeconds,  int sprayBullets,  double sprayDamage,  double spraySpeed,  double sprayRange,  BossChargeChainData? chargeChain,  BossSpinChargeData? spinCharge,  BossJumpData? jump,  BossBurrowData? burrow,  List<BossCloudData> clouds,  List<BossShotData> shots,  BossSpiralData? spiral,  BossSummonData? summon)?  $default,) {final _that = this;
 switch (_that) {
 case _BossData() when $default != null:
-return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.chargeSpeed,_that.chargeDistance,_that.chargeDamage,_that.sprayEverySeconds,_that.sprayBullets,_that.sprayDamage,_that.spraySpeed,_that.sprayRange,_that.chargeChain,_that.jump,_that.burrow,_that.clouds,_that.shots);case _:
+return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.chargeSpeed,_that.chargeDistance,_that.chargeDamage,_that.sprayEverySeconds,_that.sprayBullets,_that.sprayDamage,_that.spraySpeed,_that.sprayRange,_that.chargeChain,_that.spinCharge,_that.jump,_that.burrow,_that.clouds,_that.shots,_that.spiral,_that.summon);case _:
   return null;
 
 }
@@ -5004,7 +5043,7 @@ return $default(_that.chargeEverySeconds,_that.chargeTelegraphSeconds,_that.char
 @JsonSerializable()
 
 class _BossData implements BossData {
-  const _BossData({this.chargeEverySeconds = 0.0, this.chargeTelegraphSeconds = 0.0, this.chargeSpeed = 0.0, this.chargeDistance = 0.0, this.chargeDamage = 0.0, this.sprayEverySeconds = 0.0, this.sprayBullets = 0, this.sprayDamage = 0.0, this.spraySpeed = 0.0, this.sprayRange = 0.0, this.chargeChain, this.jump, this.burrow,  List<BossCloudData> clouds = const <BossCloudData>[],  List<BossShotData> shots = const <BossShotData>[]}): _clouds = clouds,_shots = shots;
+  const _BossData({this.chargeEverySeconds = 0.0, this.chargeTelegraphSeconds = 0.0, this.chargeSpeed = 0.0, this.chargeDistance = 0.0, this.chargeDamage = 0.0, this.sprayEverySeconds = 0.0, this.sprayBullets = 0, this.sprayDamage = 0.0, this.spraySpeed = 0.0, this.sprayRange = 0.0, this.chargeChain, this.spinCharge, this.jump, this.burrow,  List<BossCloudData> clouds = const <BossCloudData>[],  List<BossShotData> shots = const <BossShotData>[], this.spiral, this.summon}): _clouds = clouds,_shots = shots;
   factory _BossData.fromJson(Map<String, dynamic> json) => _$BossDataFromJson(json);
 
 @override@JsonKey() final  double chargeEverySeconds;
@@ -5018,6 +5057,7 @@ class _BossData implements BossData {
 @override@JsonKey() final  double spraySpeed;
 @override@JsonKey() final  double sprayRange;
 @override final  BossChargeChainData? chargeChain;
+@override final  BossSpinChargeData? spinCharge;
 @override final  BossJumpData? jump;
 @override final  BossBurrowData? burrow;
  final  List<BossCloudData> _clouds;
@@ -5034,6 +5074,8 @@ class _BossData implements BossData {
   return EqualUnmodifiableListView(_shots);
 }
 
+@override final  BossSpiralData? spiral;
+@override final  BossSummonData? summon;
 
 /// Create a copy of BossData
 /// with the given fields replaced by the non-null parameter values.
@@ -5048,18 +5090,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossData&&(identical(other.chargeEverySeconds, chargeEverySeconds) || other.chargeEverySeconds == chargeEverySeconds)&&(identical(other.chargeTelegraphSeconds, chargeTelegraphSeconds) || other.chargeTelegraphSeconds == chargeTelegraphSeconds)&&(identical(other.chargeSpeed, chargeSpeed) || other.chargeSpeed == chargeSpeed)&&(identical(other.chargeDistance, chargeDistance) || other.chargeDistance == chargeDistance)&&(identical(other.chargeDamage, chargeDamage) || other.chargeDamage == chargeDamage)&&(identical(other.sprayEverySeconds, sprayEverySeconds) || other.sprayEverySeconds == sprayEverySeconds)&&(identical(other.sprayBullets, sprayBullets) || other.sprayBullets == sprayBullets)&&(identical(other.sprayDamage, sprayDamage) || other.sprayDamage == sprayDamage)&&(identical(other.spraySpeed, spraySpeed) || other.spraySpeed == spraySpeed)&&(identical(other.sprayRange, sprayRange) || other.sprayRange == sprayRange)&&(identical(other.chargeChain, chargeChain) || other.chargeChain == chargeChain)&&(identical(other.jump, jump) || other.jump == jump)&&(identical(other.burrow, burrow) || other.burrow == burrow)&&const DeepCollectionEquality().equals(other.clouds, _clouds)&&const DeepCollectionEquality().equals(other.shots, _shots));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossData&&(identical(other.chargeEverySeconds, chargeEverySeconds) || other.chargeEverySeconds == chargeEverySeconds)&&(identical(other.chargeTelegraphSeconds, chargeTelegraphSeconds) || other.chargeTelegraphSeconds == chargeTelegraphSeconds)&&(identical(other.chargeSpeed, chargeSpeed) || other.chargeSpeed == chargeSpeed)&&(identical(other.chargeDistance, chargeDistance) || other.chargeDistance == chargeDistance)&&(identical(other.chargeDamage, chargeDamage) || other.chargeDamage == chargeDamage)&&(identical(other.sprayEverySeconds, sprayEverySeconds) || other.sprayEverySeconds == sprayEverySeconds)&&(identical(other.sprayBullets, sprayBullets) || other.sprayBullets == sprayBullets)&&(identical(other.sprayDamage, sprayDamage) || other.sprayDamage == sprayDamage)&&(identical(other.spraySpeed, spraySpeed) || other.spraySpeed == spraySpeed)&&(identical(other.sprayRange, sprayRange) || other.sprayRange == sprayRange)&&(identical(other.chargeChain, chargeChain) || other.chargeChain == chargeChain)&&(identical(other.spinCharge, spinCharge) || other.spinCharge == spinCharge)&&(identical(other.jump, jump) || other.jump == jump)&&(identical(other.burrow, burrow) || other.burrow == burrow)&&const DeepCollectionEquality().equals(other.clouds, _clouds)&&const DeepCollectionEquality().equals(other.shots, _shots)&&(identical(other.spiral, spiral) || other.spiral == spiral)&&(identical(other.summon, summon) || other.summon == summon));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,chargeEverySeconds,chargeTelegraphSeconds,chargeSpeed,chargeDistance,chargeDamage,sprayEverySeconds,sprayBullets,sprayDamage,spraySpeed,sprayRange,chargeChain,jump,burrow,const DeepCollectionEquality().hash(_clouds),const DeepCollectionEquality().hash(_shots));
+    return Object.hash(runtimeType,chargeEverySeconds,chargeTelegraphSeconds,chargeSpeed,chargeDistance,chargeDamage,sprayEverySeconds,sprayBullets,sprayDamage,spraySpeed,sprayRange,chargeChain,spinCharge,jump,burrow,const DeepCollectionEquality().hash(_clouds),const DeepCollectionEquality().hash(_shots),spiral,summon);
 }
 
 @override
 String toString() {
-    return 'BossData(chargeEverySeconds: $chargeEverySeconds, chargeTelegraphSeconds: $chargeTelegraphSeconds, chargeSpeed: $chargeSpeed, chargeDistance: $chargeDistance, chargeDamage: $chargeDamage, sprayEverySeconds: $sprayEverySeconds, sprayBullets: $sprayBullets, sprayDamage: $sprayDamage, spraySpeed: $spraySpeed, sprayRange: $sprayRange, chargeChain: $chargeChain, jump: $jump, burrow: $burrow, clouds: $clouds, shots: $shots)';
+    return 'BossData(chargeEverySeconds: $chargeEverySeconds, chargeTelegraphSeconds: $chargeTelegraphSeconds, chargeSpeed: $chargeSpeed, chargeDistance: $chargeDistance, chargeDamage: $chargeDamage, sprayEverySeconds: $sprayEverySeconds, sprayBullets: $sprayBullets, sprayDamage: $sprayDamage, spraySpeed: $spraySpeed, sprayRange: $sprayRange, chargeChain: $chargeChain, spinCharge: $spinCharge, jump: $jump, burrow: $burrow, clouds: $clouds, shots: $shots, spiral: $spiral, summon: $summon)';
 }
 
 
@@ -5070,11 +5112,11 @@ abstract mixin class _$BossDataCopyWith<$Res> implements $BossDataCopyWith<$Res>
   factory _$BossDataCopyWith(_BossData value, $Res Function(_BossData) _then) = __$BossDataCopyWithImpl;
 @override @useResult
 $Res call({
- double chargeEverySeconds, double chargeTelegraphSeconds, double chargeSpeed, double chargeDistance, double chargeDamage, double sprayEverySeconds, int sprayBullets, double sprayDamage, double spraySpeed, double sprayRange, BossChargeChainData? chargeChain, BossJumpData? jump, BossBurrowData? burrow, List<BossCloudData> clouds, List<BossShotData> shots
+ double chargeEverySeconds, double chargeTelegraphSeconds, double chargeSpeed, double chargeDistance, double chargeDamage, double sprayEverySeconds, int sprayBullets, double sprayDamage, double spraySpeed, double sprayRange, BossChargeChainData? chargeChain, BossSpinChargeData? spinCharge, BossJumpData? jump, BossBurrowData? burrow, List<BossCloudData> clouds, List<BossShotData> shots, BossSpiralData? spiral, BossSummonData? summon
 });
 
 
-@override $BossChargeChainDataCopyWith<$Res>? get chargeChain;@override $BossJumpDataCopyWith<$Res>? get jump;@override $BossBurrowDataCopyWith<$Res>? get burrow;
+@override $BossChargeChainDataCopyWith<$Res>? get chargeChain;@override $BossSpinChargeDataCopyWith<$Res>? get spinCharge;@override $BossJumpDataCopyWith<$Res>? get jump;@override $BossBurrowDataCopyWith<$Res>? get burrow;@override $BossSpiralDataCopyWith<$Res>? get spiral;@override $BossSummonDataCopyWith<$Res>? get summon;
 
 }
 /// @nodoc
@@ -5087,7 +5129,7 @@ class __$BossDataCopyWithImpl<$Res>
 
 /// Create a copy of BossData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? chargeEverySeconds = null,Object? chargeTelegraphSeconds = null,Object? chargeSpeed = null,Object? chargeDistance = null,Object? chargeDamage = null,Object? sprayEverySeconds = null,Object? sprayBullets = null,Object? sprayDamage = null,Object? spraySpeed = null,Object? sprayRange = null,Object? chargeChain = freezed,Object? jump = freezed,Object? burrow = freezed,Object? clouds = null,Object? shots = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? chargeEverySeconds = null,Object? chargeTelegraphSeconds = null,Object? chargeSpeed = null,Object? chargeDistance = null,Object? chargeDamage = null,Object? sprayEverySeconds = null,Object? sprayBullets = null,Object? sprayDamage = null,Object? spraySpeed = null,Object? sprayRange = null,Object? chargeChain = freezed,Object? spinCharge = freezed,Object? jump = freezed,Object? burrow = freezed,Object? clouds = null,Object? shots = null,Object? spiral = freezed,Object? summon = freezed,}) {
   return _then(_BossData(
 chargeEverySeconds: null == chargeEverySeconds ? _self.chargeEverySeconds : chargeEverySeconds // ignore: cast_nullable_to_non_nullable
 as double,chargeTelegraphSeconds: null == chargeTelegraphSeconds ? _self.chargeTelegraphSeconds : chargeTelegraphSeconds // ignore: cast_nullable_to_non_nullable
@@ -5100,11 +5142,14 @@ as int,sprayDamage: null == sprayDamage ? _self.sprayDamage : sprayDamage // ign
 as double,spraySpeed: null == spraySpeed ? _self.spraySpeed : spraySpeed // ignore: cast_nullable_to_non_nullable
 as double,sprayRange: null == sprayRange ? _self.sprayRange : sprayRange // ignore: cast_nullable_to_non_nullable
 as double,chargeChain: freezed == chargeChain ? _self.chargeChain : chargeChain // ignore: cast_nullable_to_non_nullable
-as BossChargeChainData?,jump: freezed == jump ? _self.jump : jump // ignore: cast_nullable_to_non_nullable
+as BossChargeChainData?,spinCharge: freezed == spinCharge ? _self.spinCharge : spinCharge // ignore: cast_nullable_to_non_nullable
+as BossSpinChargeData?,jump: freezed == jump ? _self.jump : jump // ignore: cast_nullable_to_non_nullable
 as BossJumpData?,burrow: freezed == burrow ? _self.burrow : burrow // ignore: cast_nullable_to_non_nullable
 as BossBurrowData?,clouds: null == clouds ? _self._clouds : clouds // ignore: cast_nullable_to_non_nullable
 as List<BossCloudData>,shots: null == shots ? _self._shots : shots // ignore: cast_nullable_to_non_nullable
-as List<BossShotData>,
+as List<BossShotData>,spiral: freezed == spiral ? _self.spiral : spiral // ignore: cast_nullable_to_non_nullable
+as BossSpiralData?,summon: freezed == summon ? _self.summon : summon // ignore: cast_nullable_to_non_nullable
+as BossSummonData?,
   ));
 }
 
@@ -5119,6 +5164,18 @@ $BossChargeChainDataCopyWith<$Res>? get chargeChain {
 
   return $BossChargeChainDataCopyWith<$Res>(_self.chargeChain!, (value) {
     return _then(_self.copyWith(chargeChain: value));
+  });
+}/// Create a copy of BossData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BossSpinChargeDataCopyWith<$Res>? get spinCharge {
+    if (_self.spinCharge == null) {
+    return null;
+  }
+
+  return $BossSpinChargeDataCopyWith<$Res>(_self.spinCharge!, (value) {
+    return _then(_self.copyWith(spinCharge: value));
   });
 }/// Create a copy of BossData
 /// with the given fields replaced by the non-null parameter values.
@@ -5144,6 +5201,30 @@ $BossBurrowDataCopyWith<$Res>? get burrow {
   return $BossBurrowDataCopyWith<$Res>(_self.burrow!, (value) {
     return _then(_self.copyWith(burrow: value));
   });
+}/// Create a copy of BossData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BossSpiralDataCopyWith<$Res>? get spiral {
+    if (_self.spiral == null) {
+    return null;
+  }
+
+  return $BossSpiralDataCopyWith<$Res>(_self.spiral!, (value) {
+    return _then(_self.copyWith(spiral: value));
+  });
+}/// Create a copy of BossData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BossSummonDataCopyWith<$Res>? get summon {
+    if (_self.summon == null) {
+    return null;
+  }
+
+  return $BossSummonDataCopyWith<$Res>(_self.summon!, (value) {
+    return _then(_self.copyWith(summon: value));
+  });
 }
 }
 
@@ -5151,7 +5232,7 @@ $BossBurrowDataCopyWith<$Res>? get burrow {
 /// @nodoc
 mixin _$BossJumpData {
 
- double get everySeconds; double get airSeconds; double get lockSeconds; double get radius; double get damage;
+ double get everySeconds; double get airSeconds; double get lockSeconds; double get radius; double get damage; int get count;
 /// Create a copy of BossJumpData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -5165,20 +5246,20 @@ $BossJumpDataCopyWith<BossJumpData> get copyWith => _$BossJumpDataCopyWithImpl<B
 @override
 bool operator ==(Object other) {
   final _this = this as BossJumpData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossJumpData&&(identical(other.everySeconds, _this.everySeconds) || other.everySeconds == _this.everySeconds)&&(identical(other.airSeconds, _this.airSeconds) || other.airSeconds == _this.airSeconds)&&(identical(other.lockSeconds, _this.lockSeconds) || other.lockSeconds == _this.lockSeconds)&&(identical(other.radius, _this.radius) || other.radius == _this.radius)&&(identical(other.damage, _this.damage) || other.damage == _this.damage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossJumpData&&(identical(other.everySeconds, _this.everySeconds) || other.everySeconds == _this.everySeconds)&&(identical(other.airSeconds, _this.airSeconds) || other.airSeconds == _this.airSeconds)&&(identical(other.lockSeconds, _this.lockSeconds) || other.lockSeconds == _this.lockSeconds)&&(identical(other.radius, _this.radius) || other.radius == _this.radius)&&(identical(other.damage, _this.damage) || other.damage == _this.damage)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BossJumpData;
-  return Object.hash(runtimeType,_this.everySeconds,_this.airSeconds,_this.lockSeconds,_this.radius,_this.damage);
+  return Object.hash(runtimeType,_this.everySeconds,_this.airSeconds,_this.lockSeconds,_this.radius,_this.damage,_this.count);
 }
 
 @override
 String toString() {
   final _this = this as BossJumpData;
-  return 'BossJumpData(everySeconds: ${_this.everySeconds}, airSeconds: ${_this.airSeconds}, lockSeconds: ${_this.lockSeconds}, radius: ${_this.radius}, damage: ${_this.damage})';
+  return 'BossJumpData(everySeconds: ${_this.everySeconds}, airSeconds: ${_this.airSeconds}, lockSeconds: ${_this.lockSeconds}, radius: ${_this.radius}, damage: ${_this.damage}, count: ${_this.count})';
 }
 
 
@@ -5189,7 +5270,7 @@ abstract mixin class $BossJumpDataCopyWith<$Res>  {
   factory $BossJumpDataCopyWith(BossJumpData value, $Res Function(BossJumpData) _then) = _$BossJumpDataCopyWithImpl;
 @useResult
 $Res call({
- double everySeconds, double airSeconds, double lockSeconds, double radius, double damage
+ double everySeconds, double airSeconds, double lockSeconds, double radius, double damage, int count
 });
 
 
@@ -5206,14 +5287,15 @@ class _$BossJumpDataCopyWithImpl<$Res>
 
 /// Create a copy of BossJumpData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? everySeconds = null,Object? airSeconds = null,Object? lockSeconds = null,Object? radius = null,Object? damage = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? everySeconds = null,Object? airSeconds = null,Object? lockSeconds = null,Object? radius = null,Object? damage = null,Object? count = null,}) {
   return _then(BossJumpData(
 everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
 as double,airSeconds: null == airSeconds ? _self.airSeconds : airSeconds // ignore: cast_nullable_to_non_nullable
 as double,lockSeconds: null == lockSeconds ? _self.lockSeconds : lockSeconds // ignore: cast_nullable_to_non_nullable
 as double,radius: null == radius ? _self.radius : radius // ignore: cast_nullable_to_non_nullable
 as double,damage: null == damage ? _self.damage : damage // ignore: cast_nullable_to_non_nullable
-as double,
+as double,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -5298,10 +5380,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double everySeconds,  double airSeconds,  double lockSeconds,  double radius,  double damage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double everySeconds,  double airSeconds,  double lockSeconds,  double radius,  double damage,  int count)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BossJumpData() when $default != null:
-return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radius,_that.damage);case _:
+return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radius,_that.damage,_that.count);case _:
   return orElse();
 
 }
@@ -5319,10 +5401,10 @@ return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double everySeconds,  double airSeconds,  double lockSeconds,  double radius,  double damage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double everySeconds,  double airSeconds,  double lockSeconds,  double radius,  double damage,  int count)  $default,) {final _that = this;
 switch (_that) {
 case _BossJumpData():
-return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radius,_that.damage);case _:
+return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radius,_that.damage,_that.count);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -5339,10 +5421,10 @@ return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double everySeconds,  double airSeconds,  double lockSeconds,  double radius,  double damage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double everySeconds,  double airSeconds,  double lockSeconds,  double radius,  double damage,  int count)?  $default,) {final _that = this;
 switch (_that) {
 case _BossJumpData() when $default != null:
-return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radius,_that.damage);case _:
+return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radius,_that.damage,_that.count);case _:
   return null;
 
 }
@@ -5354,7 +5436,7 @@ return $default(_that.everySeconds,_that.airSeconds,_that.lockSeconds,_that.radi
 @JsonSerializable()
 
 class _BossJumpData implements BossJumpData {
-  const _BossJumpData({required this.everySeconds, required this.airSeconds, this.lockSeconds = 0.7, required this.radius, required this.damage});
+  const _BossJumpData({required this.everySeconds, required this.airSeconds, this.lockSeconds = 0.7, required this.radius, required this.damage, this.count = 1});
   factory _BossJumpData.fromJson(Map<String, dynamic> json) => _$BossJumpDataFromJson(json);
 
 @override final  double everySeconds;
@@ -5362,6 +5444,7 @@ class _BossJumpData implements BossJumpData {
 @override@JsonKey() final  double lockSeconds;
 @override final  double radius;
 @override final  double damage;
+@override@JsonKey() final  int count;
 
 /// Create a copy of BossJumpData
 /// with the given fields replaced by the non-null parameter values.
@@ -5376,18 +5459,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossJumpData&&(identical(other.everySeconds, everySeconds) || other.everySeconds == everySeconds)&&(identical(other.airSeconds, airSeconds) || other.airSeconds == airSeconds)&&(identical(other.lockSeconds, lockSeconds) || other.lockSeconds == lockSeconds)&&(identical(other.radius, radius) || other.radius == radius)&&(identical(other.damage, damage) || other.damage == damage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossJumpData&&(identical(other.everySeconds, everySeconds) || other.everySeconds == everySeconds)&&(identical(other.airSeconds, airSeconds) || other.airSeconds == airSeconds)&&(identical(other.lockSeconds, lockSeconds) || other.lockSeconds == lockSeconds)&&(identical(other.radius, radius) || other.radius == radius)&&(identical(other.damage, damage) || other.damage == damage)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,everySeconds,airSeconds,lockSeconds,radius,damage);
+    return Object.hash(runtimeType,everySeconds,airSeconds,lockSeconds,radius,damage,count);
 }
 
 @override
 String toString() {
-    return 'BossJumpData(everySeconds: $everySeconds, airSeconds: $airSeconds, lockSeconds: $lockSeconds, radius: $radius, damage: $damage)';
+    return 'BossJumpData(everySeconds: $everySeconds, airSeconds: $airSeconds, lockSeconds: $lockSeconds, radius: $radius, damage: $damage, count: $count)';
 }
 
 
@@ -5398,7 +5481,7 @@ abstract mixin class _$BossJumpDataCopyWith<$Res> implements $BossJumpDataCopyWi
   factory _$BossJumpDataCopyWith(_BossJumpData value, $Res Function(_BossJumpData) _then) = __$BossJumpDataCopyWithImpl;
 @override @useResult
 $Res call({
- double everySeconds, double airSeconds, double lockSeconds, double radius, double damage
+ double everySeconds, double airSeconds, double lockSeconds, double radius, double damage, int count
 });
 
 
@@ -5415,14 +5498,15 @@ class __$BossJumpDataCopyWithImpl<$Res>
 
 /// Create a copy of BossJumpData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? everySeconds = null,Object? airSeconds = null,Object? lockSeconds = null,Object? radius = null,Object? damage = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? everySeconds = null,Object? airSeconds = null,Object? lockSeconds = null,Object? radius = null,Object? damage = null,Object? count = null,}) {
   return _then(_BossJumpData(
 everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
 as double,airSeconds: null == airSeconds ? _self.airSeconds : airSeconds // ignore: cast_nullable_to_non_nullable
 as double,lockSeconds: null == lockSeconds ? _self.lockSeconds : lockSeconds // ignore: cast_nullable_to_non_nullable
 as double,radius: null == radius ? _self.radius : radius // ignore: cast_nullable_to_non_nullable
 as double,damage: null == damage ? _self.damage : damage // ignore: cast_nullable_to_non_nullable
-as double,
+as double,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -5983,6 +6067,855 @@ class __$BossChargeChainDataCopyWithImpl<$Res>
   return _then(_BossChargeChainData(
 everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
 as double,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$BossSpinChargeData {
+
+ double get everySeconds; int get count; double get width;
+/// Create a copy of BossSpinChargeData
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BossSpinChargeDataCopyWith<BossSpinChargeData> get copyWith => _$BossSpinChargeDataCopyWithImpl<BossSpinChargeData>(this as BossSpinChargeData, _$identity);
+
+  /// Serializes this BossSpinChargeData to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BossSpinChargeData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossSpinChargeData&&(identical(other.everySeconds, _this.everySeconds) || other.everySeconds == _this.everySeconds)&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.width, _this.width) || other.width == _this.width));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BossSpinChargeData;
+  return Object.hash(runtimeType,_this.everySeconds,_this.count,_this.width);
+}
+
+@override
+String toString() {
+  final _this = this as BossSpinChargeData;
+  return 'BossSpinChargeData(everySeconds: ${_this.everySeconds}, count: ${_this.count}, width: ${_this.width})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BossSpinChargeDataCopyWith<$Res>  {
+  factory $BossSpinChargeDataCopyWith(BossSpinChargeData value, $Res Function(BossSpinChargeData) _then) = _$BossSpinChargeDataCopyWithImpl;
+@useResult
+$Res call({
+ double everySeconds, int count, double width
+});
+
+
+
+
+}
+/// @nodoc
+class _$BossSpinChargeDataCopyWithImpl<$Res>
+    implements $BossSpinChargeDataCopyWith<$Res> {
+  _$BossSpinChargeDataCopyWithImpl(this._self, this._then);
+
+  final BossSpinChargeData _self;
+  final $Res Function(BossSpinChargeData) _then;
+
+/// Create a copy of BossSpinChargeData
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? everySeconds = null,Object? count = null,Object? width = null,}) {
+  return _then(BossSpinChargeData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BossSpinChargeData].
+extension BossSpinChargeDataPatterns on BossSpinChargeData {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BossSpinChargeData value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BossSpinChargeData() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BossSpinChargeData value)  $default,){
+final _that = this;
+switch (_that) {
+case _BossSpinChargeData():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BossSpinChargeData value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BossSpinChargeData() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double everySeconds,  int count,  double width)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BossSpinChargeData() when $default != null:
+return $default(_that.everySeconds,_that.count,_that.width);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double everySeconds,  int count,  double width)  $default,) {final _that = this;
+switch (_that) {
+case _BossSpinChargeData():
+return $default(_that.everySeconds,_that.count,_that.width);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double everySeconds,  int count,  double width)?  $default,) {final _that = this;
+switch (_that) {
+case _BossSpinChargeData() when $default != null:
+return $default(_that.everySeconds,_that.count,_that.width);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BossSpinChargeData implements BossSpinChargeData {
+  const _BossSpinChargeData({required this.everySeconds, this.count = 2, required this.width});
+  factory _BossSpinChargeData.fromJson(Map<String, dynamic> json) => _$BossSpinChargeDataFromJson(json);
+
+@override final  double everySeconds;
+@override@JsonKey() final  int count;
+@override final  double width;
+
+/// Create a copy of BossSpinChargeData
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BossSpinChargeDataCopyWith<_BossSpinChargeData> get copyWith => __$BossSpinChargeDataCopyWithImpl<_BossSpinChargeData>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BossSpinChargeDataToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossSpinChargeData&&(identical(other.everySeconds, everySeconds) || other.everySeconds == everySeconds)&&(identical(other.count, count) || other.count == count)&&(identical(other.width, width) || other.width == width));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,everySeconds,count,width);
+}
+
+@override
+String toString() {
+    return 'BossSpinChargeData(everySeconds: $everySeconds, count: $count, width: $width)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BossSpinChargeDataCopyWith<$Res> implements $BossSpinChargeDataCopyWith<$Res> {
+  factory _$BossSpinChargeDataCopyWith(_BossSpinChargeData value, $Res Function(_BossSpinChargeData) _then) = __$BossSpinChargeDataCopyWithImpl;
+@override @useResult
+$Res call({
+ double everySeconds, int count, double width
+});
+
+
+
+
+}
+/// @nodoc
+class __$BossSpinChargeDataCopyWithImpl<$Res>
+    implements _$BossSpinChargeDataCopyWith<$Res> {
+  __$BossSpinChargeDataCopyWithImpl(this._self, this._then);
+
+  final _BossSpinChargeData _self;
+  final $Res Function(_BossSpinChargeData) _then;
+
+/// Create a copy of BossSpinChargeData
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? everySeconds = null,Object? count = null,Object? width = null,}) {
+  return _then(_BossSpinChargeData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$BossSpiralData {
+
+ double get everySeconds; double get seconds; int get arms; double get turnsPerSecond; double get outSpeed; double get puffEverySeconds; double get puffRadius; double get puffSeconds; double get damagePerSecond;
+/// Create a copy of BossSpiralData
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BossSpiralDataCopyWith<BossSpiralData> get copyWith => _$BossSpiralDataCopyWithImpl<BossSpiralData>(this as BossSpiralData, _$identity);
+
+  /// Serializes this BossSpiralData to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BossSpiralData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossSpiralData&&(identical(other.everySeconds, _this.everySeconds) || other.everySeconds == _this.everySeconds)&&(identical(other.seconds, _this.seconds) || other.seconds == _this.seconds)&&(identical(other.arms, _this.arms) || other.arms == _this.arms)&&(identical(other.turnsPerSecond, _this.turnsPerSecond) || other.turnsPerSecond == _this.turnsPerSecond)&&(identical(other.outSpeed, _this.outSpeed) || other.outSpeed == _this.outSpeed)&&(identical(other.puffEverySeconds, _this.puffEverySeconds) || other.puffEverySeconds == _this.puffEverySeconds)&&(identical(other.puffRadius, _this.puffRadius) || other.puffRadius == _this.puffRadius)&&(identical(other.puffSeconds, _this.puffSeconds) || other.puffSeconds == _this.puffSeconds)&&(identical(other.damagePerSecond, _this.damagePerSecond) || other.damagePerSecond == _this.damagePerSecond));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BossSpiralData;
+  return Object.hash(runtimeType,_this.everySeconds,_this.seconds,_this.arms,_this.turnsPerSecond,_this.outSpeed,_this.puffEverySeconds,_this.puffRadius,_this.puffSeconds,_this.damagePerSecond);
+}
+
+@override
+String toString() {
+  final _this = this as BossSpiralData;
+  return 'BossSpiralData(everySeconds: ${_this.everySeconds}, seconds: ${_this.seconds}, arms: ${_this.arms}, turnsPerSecond: ${_this.turnsPerSecond}, outSpeed: ${_this.outSpeed}, puffEverySeconds: ${_this.puffEverySeconds}, puffRadius: ${_this.puffRadius}, puffSeconds: ${_this.puffSeconds}, damagePerSecond: ${_this.damagePerSecond})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BossSpiralDataCopyWith<$Res>  {
+  factory $BossSpiralDataCopyWith(BossSpiralData value, $Res Function(BossSpiralData) _then) = _$BossSpiralDataCopyWithImpl;
+@useResult
+$Res call({
+ double everySeconds, double seconds, int arms, double turnsPerSecond, double outSpeed, double puffEverySeconds, double puffRadius, double puffSeconds, double damagePerSecond
+});
+
+
+
+
+}
+/// @nodoc
+class _$BossSpiralDataCopyWithImpl<$Res>
+    implements $BossSpiralDataCopyWith<$Res> {
+  _$BossSpiralDataCopyWithImpl(this._self, this._then);
+
+  final BossSpiralData _self;
+  final $Res Function(BossSpiralData) _then;
+
+/// Create a copy of BossSpiralData
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? everySeconds = null,Object? seconds = null,Object? arms = null,Object? turnsPerSecond = null,Object? outSpeed = null,Object? puffEverySeconds = null,Object? puffRadius = null,Object? puffSeconds = null,Object? damagePerSecond = null,}) {
+  return _then(BossSpiralData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,seconds: null == seconds ? _self.seconds : seconds // ignore: cast_nullable_to_non_nullable
+as double,arms: null == arms ? _self.arms : arms // ignore: cast_nullable_to_non_nullable
+as int,turnsPerSecond: null == turnsPerSecond ? _self.turnsPerSecond : turnsPerSecond // ignore: cast_nullable_to_non_nullable
+as double,outSpeed: null == outSpeed ? _self.outSpeed : outSpeed // ignore: cast_nullable_to_non_nullable
+as double,puffEverySeconds: null == puffEverySeconds ? _self.puffEverySeconds : puffEverySeconds // ignore: cast_nullable_to_non_nullable
+as double,puffRadius: null == puffRadius ? _self.puffRadius : puffRadius // ignore: cast_nullable_to_non_nullable
+as double,puffSeconds: null == puffSeconds ? _self.puffSeconds : puffSeconds // ignore: cast_nullable_to_non_nullable
+as double,damagePerSecond: null == damagePerSecond ? _self.damagePerSecond : damagePerSecond // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BossSpiralData].
+extension BossSpiralDataPatterns on BossSpiralData {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BossSpiralData value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BossSpiralData() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BossSpiralData value)  $default,){
+final _that = this;
+switch (_that) {
+case _BossSpiralData():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BossSpiralData value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BossSpiralData() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double everySeconds,  double seconds,  int arms,  double turnsPerSecond,  double outSpeed,  double puffEverySeconds,  double puffRadius,  double puffSeconds,  double damagePerSecond)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BossSpiralData() when $default != null:
+return $default(_that.everySeconds,_that.seconds,_that.arms,_that.turnsPerSecond,_that.outSpeed,_that.puffEverySeconds,_that.puffRadius,_that.puffSeconds,_that.damagePerSecond);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double everySeconds,  double seconds,  int arms,  double turnsPerSecond,  double outSpeed,  double puffEverySeconds,  double puffRadius,  double puffSeconds,  double damagePerSecond)  $default,) {final _that = this;
+switch (_that) {
+case _BossSpiralData():
+return $default(_that.everySeconds,_that.seconds,_that.arms,_that.turnsPerSecond,_that.outSpeed,_that.puffEverySeconds,_that.puffRadius,_that.puffSeconds,_that.damagePerSecond);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double everySeconds,  double seconds,  int arms,  double turnsPerSecond,  double outSpeed,  double puffEverySeconds,  double puffRadius,  double puffSeconds,  double damagePerSecond)?  $default,) {final _that = this;
+switch (_that) {
+case _BossSpiralData() when $default != null:
+return $default(_that.everySeconds,_that.seconds,_that.arms,_that.turnsPerSecond,_that.outSpeed,_that.puffEverySeconds,_that.puffRadius,_that.puffSeconds,_that.damagePerSecond);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BossSpiralData implements BossSpiralData {
+  const _BossSpiralData({required this.everySeconds, required this.seconds, this.arms = 3, required this.turnsPerSecond, required this.outSpeed, required this.puffEverySeconds, required this.puffRadius, required this.puffSeconds, required this.damagePerSecond});
+  factory _BossSpiralData.fromJson(Map<String, dynamic> json) => _$BossSpiralDataFromJson(json);
+
+@override final  double everySeconds;
+@override final  double seconds;
+@override@JsonKey() final  int arms;
+@override final  double turnsPerSecond;
+@override final  double outSpeed;
+@override final  double puffEverySeconds;
+@override final  double puffRadius;
+@override final  double puffSeconds;
+@override final  double damagePerSecond;
+
+/// Create a copy of BossSpiralData
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BossSpiralDataCopyWith<_BossSpiralData> get copyWith => __$BossSpiralDataCopyWithImpl<_BossSpiralData>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BossSpiralDataToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossSpiralData&&(identical(other.everySeconds, everySeconds) || other.everySeconds == everySeconds)&&(identical(other.seconds, seconds) || other.seconds == seconds)&&(identical(other.arms, arms) || other.arms == arms)&&(identical(other.turnsPerSecond, turnsPerSecond) || other.turnsPerSecond == turnsPerSecond)&&(identical(other.outSpeed, outSpeed) || other.outSpeed == outSpeed)&&(identical(other.puffEverySeconds, puffEverySeconds) || other.puffEverySeconds == puffEverySeconds)&&(identical(other.puffRadius, puffRadius) || other.puffRadius == puffRadius)&&(identical(other.puffSeconds, puffSeconds) || other.puffSeconds == puffSeconds)&&(identical(other.damagePerSecond, damagePerSecond) || other.damagePerSecond == damagePerSecond));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,everySeconds,seconds,arms,turnsPerSecond,outSpeed,puffEverySeconds,puffRadius,puffSeconds,damagePerSecond);
+}
+
+@override
+String toString() {
+    return 'BossSpiralData(everySeconds: $everySeconds, seconds: $seconds, arms: $arms, turnsPerSecond: $turnsPerSecond, outSpeed: $outSpeed, puffEverySeconds: $puffEverySeconds, puffRadius: $puffRadius, puffSeconds: $puffSeconds, damagePerSecond: $damagePerSecond)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BossSpiralDataCopyWith<$Res> implements $BossSpiralDataCopyWith<$Res> {
+  factory _$BossSpiralDataCopyWith(_BossSpiralData value, $Res Function(_BossSpiralData) _then) = __$BossSpiralDataCopyWithImpl;
+@override @useResult
+$Res call({
+ double everySeconds, double seconds, int arms, double turnsPerSecond, double outSpeed, double puffEverySeconds, double puffRadius, double puffSeconds, double damagePerSecond
+});
+
+
+
+
+}
+/// @nodoc
+class __$BossSpiralDataCopyWithImpl<$Res>
+    implements _$BossSpiralDataCopyWith<$Res> {
+  __$BossSpiralDataCopyWithImpl(this._self, this._then);
+
+  final _BossSpiralData _self;
+  final $Res Function(_BossSpiralData) _then;
+
+/// Create a copy of BossSpiralData
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? everySeconds = null,Object? seconds = null,Object? arms = null,Object? turnsPerSecond = null,Object? outSpeed = null,Object? puffEverySeconds = null,Object? puffRadius = null,Object? puffSeconds = null,Object? damagePerSecond = null,}) {
+  return _then(_BossSpiralData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,seconds: null == seconds ? _self.seconds : seconds // ignore: cast_nullable_to_non_nullable
+as double,arms: null == arms ? _self.arms : arms // ignore: cast_nullable_to_non_nullable
+as int,turnsPerSecond: null == turnsPerSecond ? _self.turnsPerSecond : turnsPerSecond // ignore: cast_nullable_to_non_nullable
+as double,outSpeed: null == outSpeed ? _self.outSpeed : outSpeed // ignore: cast_nullable_to_non_nullable
+as double,puffEverySeconds: null == puffEverySeconds ? _self.puffEverySeconds : puffEverySeconds // ignore: cast_nullable_to_non_nullable
+as double,puffRadius: null == puffRadius ? _self.puffRadius : puffRadius // ignore: cast_nullable_to_non_nullable
+as double,puffSeconds: null == puffSeconds ? _self.puffSeconds : puffSeconds // ignore: cast_nullable_to_non_nullable
+as double,damagePerSecond: null == damagePerSecond ? _self.damagePerSecond : damagePerSecond // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$BossSummonData {
+
+ double get everySeconds; String get enemy; int get count; int get maxAlive;
+/// Create a copy of BossSummonData
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BossSummonDataCopyWith<BossSummonData> get copyWith => _$BossSummonDataCopyWithImpl<BossSummonData>(this as BossSummonData, _$identity);
+
+  /// Serializes this BossSummonData to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BossSummonData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BossSummonData&&(identical(other.everySeconds, _this.everySeconds) || other.everySeconds == _this.everySeconds)&&(identical(other.enemy, _this.enemy) || other.enemy == _this.enemy)&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.maxAlive, _this.maxAlive) || other.maxAlive == _this.maxAlive));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BossSummonData;
+  return Object.hash(runtimeType,_this.everySeconds,_this.enemy,_this.count,_this.maxAlive);
+}
+
+@override
+String toString() {
+  final _this = this as BossSummonData;
+  return 'BossSummonData(everySeconds: ${_this.everySeconds}, enemy: ${_this.enemy}, count: ${_this.count}, maxAlive: ${_this.maxAlive})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BossSummonDataCopyWith<$Res>  {
+  factory $BossSummonDataCopyWith(BossSummonData value, $Res Function(BossSummonData) _then) = _$BossSummonDataCopyWithImpl;
+@useResult
+$Res call({
+ double everySeconds, String enemy, int count, int maxAlive
+});
+
+
+
+
+}
+/// @nodoc
+class _$BossSummonDataCopyWithImpl<$Res>
+    implements $BossSummonDataCopyWith<$Res> {
+  _$BossSummonDataCopyWithImpl(this._self, this._then);
+
+  final BossSummonData _self;
+  final $Res Function(BossSummonData) _then;
+
+/// Create a copy of BossSummonData
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? everySeconds = null,Object? enemy = null,Object? count = null,Object? maxAlive = null,}) {
+  return _then(BossSummonData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,enemy: null == enemy ? _self.enemy : enemy // ignore: cast_nullable_to_non_nullable
+as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,maxAlive: null == maxAlive ? _self.maxAlive : maxAlive // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BossSummonData].
+extension BossSummonDataPatterns on BossSummonData {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BossSummonData value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BossSummonData() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BossSummonData value)  $default,){
+final _that = this;
+switch (_that) {
+case _BossSummonData():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BossSummonData value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BossSummonData() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double everySeconds,  String enemy,  int count,  int maxAlive)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BossSummonData() when $default != null:
+return $default(_that.everySeconds,_that.enemy,_that.count,_that.maxAlive);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double everySeconds,  String enemy,  int count,  int maxAlive)  $default,) {final _that = this;
+switch (_that) {
+case _BossSummonData():
+return $default(_that.everySeconds,_that.enemy,_that.count,_that.maxAlive);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double everySeconds,  String enemy,  int count,  int maxAlive)?  $default,) {final _that = this;
+switch (_that) {
+case _BossSummonData() when $default != null:
+return $default(_that.everySeconds,_that.enemy,_that.count,_that.maxAlive);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BossSummonData implements BossSummonData {
+  const _BossSummonData({required this.everySeconds, required this.enemy, required this.count, this.maxAlive = 8});
+  factory _BossSummonData.fromJson(Map<String, dynamic> json) => _$BossSummonDataFromJson(json);
+
+@override final  double everySeconds;
+@override final  String enemy;
+@override final  int count;
+@override@JsonKey() final  int maxAlive;
+
+/// Create a copy of BossSummonData
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BossSummonDataCopyWith<_BossSummonData> get copyWith => __$BossSummonDataCopyWithImpl<_BossSummonData>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BossSummonDataToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BossSummonData&&(identical(other.everySeconds, everySeconds) || other.everySeconds == everySeconds)&&(identical(other.enemy, enemy) || other.enemy == enemy)&&(identical(other.count, count) || other.count == count)&&(identical(other.maxAlive, maxAlive) || other.maxAlive == maxAlive));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,everySeconds,enemy,count,maxAlive);
+}
+
+@override
+String toString() {
+    return 'BossSummonData(everySeconds: $everySeconds, enemy: $enemy, count: $count, maxAlive: $maxAlive)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BossSummonDataCopyWith<$Res> implements $BossSummonDataCopyWith<$Res> {
+  factory _$BossSummonDataCopyWith(_BossSummonData value, $Res Function(_BossSummonData) _then) = __$BossSummonDataCopyWithImpl;
+@override @useResult
+$Res call({
+ double everySeconds, String enemy, int count, int maxAlive
+});
+
+
+
+
+}
+/// @nodoc
+class __$BossSummonDataCopyWithImpl<$Res>
+    implements _$BossSummonDataCopyWith<$Res> {
+  __$BossSummonDataCopyWithImpl(this._self, this._then);
+
+  final _BossSummonData _self;
+  final $Res Function(_BossSummonData) _then;
+
+/// Create a copy of BossSummonData
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? everySeconds = null,Object? enemy = null,Object? count = null,Object? maxAlive = null,}) {
+  return _then(_BossSummonData(
+everySeconds: null == everySeconds ? _self.everySeconds : everySeconds // ignore: cast_nullable_to_non_nullable
+as double,enemy: null == enemy ? _self.enemy : enemy // ignore: cast_nullable_to_non_nullable
+as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,maxAlive: null == maxAlive ? _self.maxAlive : maxAlive // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

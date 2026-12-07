@@ -451,10 +451,13 @@ abstract class BossData with _$BossData {
     @Default(0.0) double spraySpeed,
     @Default(0.0) double sprayRange,
     BossChargeChainData? chargeChain,
+    BossSpinChargeData? spinCharge,
     BossJumpData? jump,
     BossBurrowData? burrow,
     @Default(<BossCloudData>[]) List<BossCloudData> clouds,
     @Default(<BossShotData>[]) List<BossShotData> shots,
+    BossSpiralData? spiral,
+    BossSummonData? summon,
   }) = _BossData;
 
   factory BossData.fromJson(Map<String, dynamic> json) =>
@@ -466,6 +469,10 @@ abstract class BossData with _$BossData {
 /// shadow follows at 80% of the player's base speed, as every boss mark
 /// does (사용자). Landing hurts everything within [radius] of the shadow. In the
 /// air for [airSeconds] in all, where nothing hits it.
+///
+/// [count] jumps in a row (2026-12-07, 사용자: the giant rabbit twice, the
+/// carrot more): each landing goes straight up again, its new shadow
+/// starting at the target's feet.
 @freezed
 abstract class BossJumpData with _$BossJumpData {
   const factory BossJumpData({
@@ -474,6 +481,7 @@ abstract class BossJumpData with _$BossJumpData {
     @Default(0.7) double lockSeconds,
     required double radius,
     required double damage,
+    @Default(1) int count,
   }) = _BossJumpData;
 
   factory BossJumpData.fromJson(Map<String, dynamic> json) =>
@@ -515,6 +523,65 @@ abstract class BossChargeChainData with _$BossChargeChainData {
 
   factory BossChargeChainData.fromJson(Map<String, dynamic> json) =>
       _$BossChargeChainDataFromJson(json);
+}
+
+/// A spinning charge (2026-12-07, 사용자: the ice golem, arms thrown out,
+/// spins and charges twice; the giant rabbit too): the boss's own charge
+/// (its warning, speed, distance and damage) [count] times in a row, each
+/// aimed anew, hitting everything within a band [width] wide, the boss's
+/// width with its arms out, instead of only what its body runs into.
+@freezed
+abstract class BossSpinChargeData with _$BossSpinChargeData {
+  const factory BossSpinChargeData({
+    required double everySeconds,
+    @Default(2) int count,
+    required double width,
+  }) = _BossSpinChargeData;
+
+  factory BossSpinChargeData.fromJson(Map<String, dynamic> json) =>
+      _$BossSpinChargeDataFromJson(json);
+}
+
+/// Gas let out in a spiral while spinning (2026-12-07, 사용자: the giant
+/// toadstool): it stays where it is for [seconds], and every
+/// [puffEverySeconds] each of its [arms] leaves a puff of gas [puffRadius]
+/// across, further out by [outSpeed] tiles a second and turned
+/// [turnsPerSecond] round, so the puffs lay a spiral spreading out. Each
+/// puff stays [puffSeconds] and hurts like the boss's other gas.
+@freezed
+abstract class BossSpiralData with _$BossSpiralData {
+  const factory BossSpiralData({
+    required double everySeconds,
+    required double seconds,
+    @Default(3) int arms,
+    required double turnsPerSecond,
+    required double outSpeed,
+    required double puffEverySeconds,
+    required double puffRadius,
+    required double puffSeconds,
+    required double damagePerSecond,
+  }) = _BossSpiralData;
+
+  factory BossSpiralData.fromJson(Map<String, dynamic> json) =>
+      _$BossSpiralDataFromJson(json);
+}
+
+/// Shaking out what it holds (2026-12-07, 사용자: the slime stares ahead,
+/// shudders and throws little enemies all around, which then go for the
+/// players; the carrot calls its own the same way): after the usual
+/// shudder, [count] of [enemy] land around it, evenly round, while fewer
+/// than [maxAlive] of its own are about. They leave no loot.
+@freezed
+abstract class BossSummonData with _$BossSummonData {
+  const factory BossSummonData({
+    required double everySeconds,
+    required String enemy,
+    required int count,
+    @Default(8) int maxAlive,
+  }) = _BossSummonData;
+
+  factory BossSummonData.fromJson(Map<String, dynamic> json) =>
+      _$BossSummonDataFromJson(json);
 }
 
 /// Gas or spores (2026-10-23, 사용자): the boss stops where it is, winds up

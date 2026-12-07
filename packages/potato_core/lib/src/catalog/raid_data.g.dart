@@ -897,6 +897,12 @@ _BossData _$BossDataFromJson(Map<String, dynamic> json) => $checkedCreate(
             ? null
             : BossChargeChainData.fromJson(v as Map<String, dynamic>),
       ),
+      spinCharge: $checkedConvert(
+        'spin_charge',
+        (v) => v == null
+            ? null
+            : BossSpinChargeData.fromJson(v as Map<String, dynamic>),
+      ),
       jump: $checkedConvert(
         'jump',
         (v) =>
@@ -924,6 +930,18 @@ _BossData _$BossDataFromJson(Map<String, dynamic> json) => $checkedCreate(
                 .toList() ??
             const <BossShotData>[],
       ),
+      spiral: $checkedConvert(
+        'spiral',
+        (v) => v == null
+            ? null
+            : BossSpiralData.fromJson(v as Map<String, dynamic>),
+      ),
+      summon: $checkedConvert(
+        'summon',
+        (v) => v == null
+            ? null
+            : BossSummonData.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -939,6 +957,7 @@ _BossData _$BossDataFromJson(Map<String, dynamic> json) => $checkedCreate(
     'spraySpeed': 'spray_speed',
     'sprayRange': 'spray_range',
     'chargeChain': 'charge_chain',
+    'spinCharge': 'spin_charge',
   },
 );
 
@@ -954,10 +973,13 @@ Map<String, dynamic> _$BossDataToJson(_BossData instance) => <String, dynamic>{
   'spray_speed': instance.spraySpeed,
   'spray_range': instance.sprayRange,
   'charge_chain': instance.chargeChain?.toJson(),
+  'spin_charge': instance.spinCharge?.toJson(),
   'jump': instance.jump?.toJson(),
   'burrow': instance.burrow?.toJson(),
   'clouds': instance.clouds.map((e) => e.toJson()).toList(),
   'shots': instance.shots.map((e) => e.toJson()).toList(),
+  'spiral': instance.spiral?.toJson(),
+  'summon': instance.summon?.toJson(),
 };
 
 _BossJumpData _$BossJumpDataFromJson(Map<String, dynamic> json) =>
@@ -980,6 +1002,7 @@ _BossJumpData _$BossJumpDataFromJson(Map<String, dynamic> json) =>
           ),
           radius: $checkedConvert('radius', (v) => (v as num).toDouble()),
           damage: $checkedConvert('damage', (v) => (v as num).toDouble()),
+          count: $checkedConvert('count', (v) => (v as num?)?.toInt() ?? 1),
         );
         return val;
       },
@@ -997,6 +1020,7 @@ Map<String, dynamic> _$BossJumpDataToJson(_BossJumpData instance) =>
       'lock_seconds': instance.lockSeconds,
       'radius': instance.radius,
       'damage': instance.damage,
+      'count': instance.count,
     };
 
 _BossBurrowData _$BossBurrowDataFromJson(Map<String, dynamic> json) =>
@@ -1068,6 +1092,114 @@ Map<String, dynamic> _$BossChargeChainDataToJson(
   'every_seconds': instance.everySeconds,
   'count': instance.count,
 };
+
+_BossSpinChargeData _$BossSpinChargeDataFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('_BossSpinChargeData', json, ($checkedConvert) {
+      final val = _BossSpinChargeData(
+        everySeconds: $checkedConvert(
+          'every_seconds',
+          (v) => (v as num).toDouble(),
+        ),
+        count: $checkedConvert('count', (v) => (v as num?)?.toInt() ?? 2),
+        width: $checkedConvert('width', (v) => (v as num).toDouble()),
+      );
+      return val;
+    }, fieldKeyMap: const {'everySeconds': 'every_seconds'});
+
+Map<String, dynamic> _$BossSpinChargeDataToJson(_BossSpinChargeData instance) =>
+    <String, dynamic>{
+      'every_seconds': instance.everySeconds,
+      'count': instance.count,
+      'width': instance.width,
+    };
+
+_BossSpiralData _$BossSpiralDataFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      '_BossSpiralData',
+      json,
+      ($checkedConvert) {
+        final val = _BossSpiralData(
+          everySeconds: $checkedConvert(
+            'every_seconds',
+            (v) => (v as num).toDouble(),
+          ),
+          seconds: $checkedConvert('seconds', (v) => (v as num).toDouble()),
+          arms: $checkedConvert('arms', (v) => (v as num?)?.toInt() ?? 3),
+          turnsPerSecond: $checkedConvert(
+            'turns_per_second',
+            (v) => (v as num).toDouble(),
+          ),
+          outSpeed: $checkedConvert('out_speed', (v) => (v as num).toDouble()),
+          puffEverySeconds: $checkedConvert(
+            'puff_every_seconds',
+            (v) => (v as num).toDouble(),
+          ),
+          puffRadius: $checkedConvert(
+            'puff_radius',
+            (v) => (v as num).toDouble(),
+          ),
+          puffSeconds: $checkedConvert(
+            'puff_seconds',
+            (v) => (v as num).toDouble(),
+          ),
+          damagePerSecond: $checkedConvert(
+            'damage_per_second',
+            (v) => (v as num).toDouble(),
+          ),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'everySeconds': 'every_seconds',
+        'turnsPerSecond': 'turns_per_second',
+        'outSpeed': 'out_speed',
+        'puffEverySeconds': 'puff_every_seconds',
+        'puffRadius': 'puff_radius',
+        'puffSeconds': 'puff_seconds',
+        'damagePerSecond': 'damage_per_second',
+      },
+    );
+
+Map<String, dynamic> _$BossSpiralDataToJson(_BossSpiralData instance) =>
+    <String, dynamic>{
+      'every_seconds': instance.everySeconds,
+      'seconds': instance.seconds,
+      'arms': instance.arms,
+      'turns_per_second': instance.turnsPerSecond,
+      'out_speed': instance.outSpeed,
+      'puff_every_seconds': instance.puffEverySeconds,
+      'puff_radius': instance.puffRadius,
+      'puff_seconds': instance.puffSeconds,
+      'damage_per_second': instance.damagePerSecond,
+    };
+
+_BossSummonData _$BossSummonDataFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  '_BossSummonData',
+  json,
+  ($checkedConvert) {
+    final val = _BossSummonData(
+      everySeconds: $checkedConvert(
+        'every_seconds',
+        (v) => (v as num).toDouble(),
+      ),
+      enemy: $checkedConvert('enemy', (v) => v as String),
+      count: $checkedConvert('count', (v) => (v as num).toInt()),
+      maxAlive: $checkedConvert('max_alive', (v) => (v as num?)?.toInt() ?? 8),
+    );
+    return val;
+  },
+  fieldKeyMap: const {'everySeconds': 'every_seconds', 'maxAlive': 'max_alive'},
+);
+
+Map<String, dynamic> _$BossSummonDataToJson(_BossSummonData instance) =>
+    <String, dynamic>{
+      'every_seconds': instance.everySeconds,
+      'enemy': instance.enemy,
+      'count': instance.count,
+      'max_alive': instance.maxAlive,
+    };
 
 _BossCloudData _$BossCloudDataFromJson(Map<String, dynamic> json) =>
     $checkedCreate(

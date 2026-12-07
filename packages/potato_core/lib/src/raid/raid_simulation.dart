@@ -1183,6 +1183,9 @@ final class RaidSimulation {
     for (final enemy in enemies) {
       if (!enemy.isDown) _updateEnemy(enemy, dt);
     }
+    // Shaken out by bosses this step (2026-12-07): in for the next.
+    enemies.addAll(_summoned);
+    _summoned.clear();
     _updateStrikes(dt);
     walkers.forEach((body, from) => _settle(body, from, dt));
     _updateBullets(dt);
@@ -1608,8 +1611,8 @@ final class RaidSimulation {
 
   /// Has [enemyId] do [attack] once toward [at] for a story script, hurting
   /// nobody (2026-11-12, 사용자): `melee`·`ranged` for an enemy, a pattern
-  /// for a boss (`charge`, `charge_chain`, `spray`, `jump`, `burrow`,
-  /// `cloud:<n>`, `shot:<n>`, counted from 1). A jumping or burrowing boss
+  /// for a boss (`charge`, `charge_chain`, `spin_charge`, `spray`, `jump`,
+  /// `burrow`, `cloud:<n>`, `shot:<n>`, counted from 1, `spiral`, `summon`). A jumping or burrowing boss
   /// follows [targetId] if given. False when it cannot now.
   bool scriptAttack(int enemyId, String attack, Vec2 at, {int? targetId}) {
     final enemy = enemies
@@ -1646,6 +1649,7 @@ final class RaidSimulation {
       return true;
     }
     if (enemy.isWindingUp ||
+        enemy.isSpiralling ||
         enemy.holdLeft > 0 ||
         enemy.isHidden ||
         enemy.isCharging ||
@@ -1661,15 +1665,32 @@ final class RaidSimulation {
         final chain = boss.chargeChain;
         if (name == 'charge_chain' && chain == null) return false;
         enemy
+          ..chargeSpin = false
           ..chargeChainLeft = name == 'charge' ? 0 : chain!.count - 1
           ..chargeDirection = facing
           ..telegraphLeft = boss.chargeTelegraphSeconds;
+      case 'spin_charge' when boss.spinCharge != null:
+        enemy
+          ..chargeSpin = true
+          ..chargeChainLeft = boss.spinCharge!.count - 1
+          ..chargeDirection = facing
+          ..telegraphLeft = boss.chargeTelegraphSeconds;
+      case 'spiral' when boss.spiral != null:
+        enemy
+          ..spiralLeft = boss.spiral!.seconds
+          ..spiralPuffIn = 0;
+      case 'summon' when boss.summon != null:
+        enemy
+          ..windupLeft = _windupSeconds
+          ..windupCloud = summonWindup
+          ..windupAt = facing;
       case 'spray':
         _spray(enemy, boss, 0);
       case 'jump' when boss.jump != null:
         enemy
           ..jumpLeft = boss.jump!.airSeconds
-          ..jumpAt = at;
+          ..jumpAt = at
+          ..jumpChainLeft = boss.jump!.count - 1;
       case 'burrow' when boss.burrow != null:
         enemy
           ..windupLeft = _windupSeconds
@@ -2337,6 +2358,11 @@ final class RaidSimulation {
       if (!enemy.isWindingUp) {
         if (enemy.windupCloud == burrowWindup) {
           _goUnderground(enemy, boss.burrow!);
+        } else if (enemy.windupCloud == summonWindup) {
+          _summon(enemy, boss.summon!);
+          enemy
+            ..poseLeft = _poseSeconds
+            ..cooldowns['gap'] = _patternGap;
         } else {
           final cloud = boss.clouds[enemy.windupCloud];
           _puff(enemy, cloud, enemy.windupAt);
@@ -2354,6 +2380,7 @@ final class RaidSimulation {
       }
       return;
     }
+    if (enemy.isSpiralling) return _spiralling(enemy, boss.spiral!, damage, dt);
     if (enemy.isJumping) return _jumping(enemy, boss.jump!, damage, dt);
     if (enemy.isBurrowed) return _burrowing(enemy, boss.burrow!, damage, dt);
 
@@ -2372,10 +2399,13 @@ final class RaidSimulation {
           ..position = next
           ..chargeLeft -= want;
       }
+      // A spinning charge sweeps a band as wide as the boss's arms.
+      final reach = enemy.chargeSpin && boss.spinCharge != null
+          ? boss.spinCharge!.width / 2
+          : enemy.radius;
       for (final body in _wildTargets) {
         if (enemy.chargeHits.contains(body.id)) continue;
-        if (body.position.distanceTo(enemy.position) >
-            body.radius + enemy.radius) {
+        if (body.position.distanceTo(enemy.position) > body.radius + reach) {
           continue;
         }
         enemy.chargeHits.add(body.id);
@@ -2389,6 +2419,8 @@ final class RaidSimulation {
         if (enemy.chargeChainLeft == 0) {
           enemy.cooldowns['gap'] = _patternGap;
         }
+      } else if (!enemy.isCharging) {
+        enemy.chargeSpin = false;
       }
       return;
     }
@@ -2428,6 +2460,7 @@ final class RaidSimulation {
     }
     if (_startPattern(enemy, boss, target, damage)) return;
     if (enemy.chargeCooldown <= 0 && boss.chargeEverySeconds > 0) {
+      enemy.chargeSpin = false;
       _warnCharge(enemy, boss, target);
       enemy.chargeCooldown = boss.chargeEverySeconds;
       return;
@@ -2548,6 +2581,9 @@ final class RaidSimulation {
     if (boss.jump case final jump?) ('jump', jump.everySeconds),
     if (boss.burrow case final burrow?) ('burrow', burrow.everySeconds),
     if (boss.chargeChain case final chain?) ('chain', chain.everySeconds),
+    if (boss.spinCharge case final spin?) ('spin', spin.everySeconds),
+    if (boss.spiral case final spiral?) ('spiral', spiral.everySeconds),
+    if (boss.summon case final summon?) ('summon', summon.everySeconds),
     for (final (i, c) in boss.clouds.indexed) ('cloud$i', c.everySeconds),
     for (final (i, s) in boss.shots.indexed) ('shot$i', s.everySeconds),
   ];
@@ -2577,6 +2613,11 @@ final class RaidSimulation {
           !_isBehind(enemy, target)) {
         continue;
       }
+      // No more little ones while enough of its own are still about.
+      if (pattern.$1 == 'summon' &&
+          _summonedBy(enemy) >= boss.summon!.maxAlive) {
+        continue;
+      }
       if (next == null || left < enemy.cooldowns[next.$1]!) next = pattern;
     }
     if (next case (final key, final every)) {
@@ -2589,7 +2630,8 @@ final class RaidSimulation {
           final jump = boss.jump!;
           enemy
             ..jumpLeft = jump.airSeconds
-            ..jumpAt = target.position;
+            ..jumpAt = target.position
+            ..jumpChainLeft = jump.count - 1;
         case 'burrow':
           // It shudders a second first, then goes under (2026-10-23, 사용자).
           enemy
@@ -2597,8 +2639,26 @@ final class RaidSimulation {
             ..windupCloud = burrowWindup
             ..windupAt = facing;
         case 'chain':
-          enemy.chargeChainLeft = boss.chargeChain!.count - 1;
+          enemy
+            ..chargeSpin = false
+            ..chargeChainLeft = boss.chargeChain!.count - 1;
           _warnCharge(enemy, boss, target);
+        case 'spin':
+          // Arms out, spinning, charging again and again (2026-12-07, 사용자).
+          enemy
+            ..chargeSpin = true
+            ..chargeChainLeft = boss.spinCharge!.count - 1;
+          _warnCharge(enemy, boss, target);
+        case 'spiral':
+          enemy
+            ..spiralLeft = boss.spiral!.seconds
+            ..spiralPuffIn = 0;
+        case 'summon':
+          // It stares ahead and shudders first (2026-12-07, 사용자).
+          enemy
+            ..windupLeft = _windupSeconds
+            ..windupCloud = summonWindup
+            ..windupAt = facing;
         default:
           final i = int.parse(key.replaceAll(RegExp(r'\D'), ''));
           if (key.startsWith('cloud')) {
@@ -2631,7 +2691,106 @@ final class RaidSimulation {
       ..jumpLeft = 0
       ..position = _landing(enemy.jumpAt, enemy.radius, enemy.position);
     _slam(enemy, enemy.jumpAt, jump.radius, jump.damage * damage);
+    if (enemy.jumpChainLeft > 0) {
+      // Straight up again, its shadow from the target's feet (2026-12-07,
+      // 사용자: jumps in a row).
+      final target = enemy.target == null ? null : _body(enemy.target!);
+      enemy
+        ..jumpChainLeft -= 1
+        ..jumpLeft = jump.airSeconds
+        ..jumpAt =
+            target != null &&
+                !target.isDown &&
+                _inBossReach(enemy.position, target.position)
+            ? target.position
+            : enemy.position;
+      return;
+    }
     enemy.cooldowns['gap'] = _patternGap;
+  }
+
+  /// Spinning in place, leaving puffs of gas along its spiral arms
+  /// (2026-12-07, 사용자): each puff further out and turned further round
+  /// than the last.
+  void _spiralling(
+    RaidEnemy enemy,
+    BossSpiralData spiral,
+    double damage,
+    double dt,
+  ) {
+    enemy
+      ..spiralLeft -= dt
+      ..spiralPuffIn -= dt;
+    final age = spiral.seconds - math.max(0.0, enemy.spiralLeft);
+    while (enemy.spiralPuffIn <= 0) {
+      enemy.spiralPuffIn += spiral.puffEverySeconds;
+      final out = enemy.radius + spiral.outSpeed * age;
+      for (var arm = 0; arm < spiral.arms; arm++) {
+        final angle =
+            2 * math.pi * (arm / spiral.arms + spiral.turnsPerSecond * age);
+        clouds.add(
+          RaidCloud(
+            id: _newId(),
+            position:
+                enemy.position + Vec2(math.cos(angle), math.sin(angle)) * out,
+            radius: spiral.puffRadius,
+            spreadSeconds: 0.25,
+            seconds: spiral.puffSeconds,
+            damagePerSecond: spiral.damagePerSecond * damage,
+            owner: enemy.id,
+            kind: enemy.kind,
+          ),
+        );
+      }
+    }
+    if (enemy.isSpiralling) return;
+    enemy
+      ..spiralLeft = 0
+      ..spiralPuffIn = 0
+      ..poseLeft = _poseSeconds
+      ..cooldowns['gap'] = _patternGap;
+  }
+
+  /// How many of [boss]'s little ones are still about.
+  int _summonedBy(RaidEnemy boss) =>
+      enemies.where((e) => e.summoner == boss.id && !e.isDown).length +
+      _summoned.where((e) => e.summoner == boss.id).length;
+
+  /// Throws [summon]'s little ones out evenly all round [boss], as far as
+  /// obstacles let them go; they go straight for its target.
+  void _summon(RaidEnemy boss, BossSummonData summon) {
+    final data = catalog.enemies[summon.enemy];
+    if (data == null) return;
+    final hp =
+        zone.enemies.hpMultiplier *
+        catalog.rules.zoneScaling.enemyHp(zone.score);
+    final room = summon.maxAlive - _summonedBy(boss);
+    final count = math.min(summon.count, room);
+    for (var i = 0; i < count; i++) {
+      final away = const Vec2(
+        1,
+        0,
+      ).rotated(2 * math.pi * i / summon.count + 0.4);
+      final at = map.move(
+        boss.position,
+        away * (boss.radius + data.radius + 0.8),
+        data.radius,
+      );
+      _summoned.add(
+        RaidEnemy(
+          id: _newId(),
+          position: at,
+          radius: data.radius,
+          maxHp: data.maxHp * hp,
+          kind: summon.enemy,
+          home: at,
+          target: boss.target,
+          sinceHit: 0,
+          summoner: boss.id,
+          heading: away,
+        ),
+      );
+    }
   }
 
   /// Underground: the mark follows the target's feet until it locks, a claw
@@ -2672,8 +2831,14 @@ final class RaidSimulation {
     enemy.cooldowns['gap'] = _patternGap;
   }
 
-  /// [RaidEnemy.windupCloud] while it winds up to go underground.
+  /// [RaidEnemy.windupCloud] while it winds up to go underground, or to
+  /// shake out its little ones.
   static const int burrowWindup = -1;
+  static const int summonWindup = -2;
+
+  /// Enemies bosses shook out during this step's enemy updates, added once
+  /// the updates are done.
+  final List<RaidEnemy> _summoned = [];
 
   /// Under the ground: the mark starts at the target's feet.
   void _goUnderground(RaidEnemy enemy, BossBurrowData burrow) {
@@ -2993,6 +3158,8 @@ final class RaidSimulation {
     enemies.removeWhere((enemy) {
       if (!enemy.isDown) return false;
       _events.add(EnemyDefeated(enemy.id, enemy.kind));
+      // A boss's little ones leave nothing (2026-12-07).
+      if (enemy.summoner != null) return true;
       if (zone.boss case final boss? when boss.enemy == enemy.kind) {
         for (final m in _active) {
           m.bossKilled = true;

@@ -37,6 +37,7 @@ const Map<int, String> _fingerprints = {
   28: 'ac884a15',
   29: '7613c768',
   30: 'd1a67e63',
+  31: 'f4c6edca',
 };
 
 void main() {
